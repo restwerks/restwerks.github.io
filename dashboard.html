@@ -1,4 +1,7 @@
-<!-- dashboard.html (Dashboard v1.101.0, 2026-12-28 CT) COMPANY DOCUMENTS (Andy, Dec 28; pairs with portal 1.98.0, DEPLOY PORTAL FIRST):
+<!-- dashboard.html (Dashboard v1.102.0, 2026-12-28 CT) THE CLIENT LIST STOPS ASKING (Andy, Dec 28: "This is so many"; pairs with portal 1.99.0,
+DEPLOY PORTAL FIRST): Review reads Only if needed and has no pile to work through; Load is the main button. DEPLOY SIGNAL: the sidebar
+reads Dashboard v1.102.0.
+Prior: (Dashboard v1.101.0, 2026-12-28 CT) COMPANY DOCUMENTS (Andy, Dec 28; pairs with portal 1.98.0, DEPLOY PORTAL FIRST):
 Settings, Sources: a granted Microsoft site can be turned on for My Andi, with how many files it knows and has read, and every
 document in the Andi Company Documents folder with whether it was read. DEPLOY SIGNAL: the sidebar reads Dashboard v1.101.0.
 Prior: (Dashboard v1.100.0, 2026-12-27 CT) THE INDEX LOADS (Andy, Dec 27; pairs with portal 1.97.0, DEPLOY PORTAL FIRST):
@@ -1823,7 +1826,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.101.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.102.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -10665,7 +10668,7 @@ initPwEyes();
 // to a household; Yes is recorded and loads in a later step.
 window._cx = window._cx || null;
 var _cx = { filter: 'all', q: '', data: null, rows: [], total: 0, poll: null, view: 'list', cards: [], ci: 0, confirm: false, joinConfirm: false, open: {}, qOpen: false, notesOpen: false, joinOpen: false, seq: 0 };
-var CX_STATUS = { load: 'Load', review: 'Review', ignore: 'Ignore' };
+var CX_STATUS = { load: 'Load', review: 'Only if needed', ignore: 'Ignore' };
 function cxJs(s) { return esc(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
 function cxChip(s) { return '<span class="cx-chip cx-' + esc(s) + '">' + esc(CX_STATUS[s] || s) + '</span>'; }
 function cxWhen(iso) { if (!iso) return ''; var d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }); }
@@ -10685,7 +10688,7 @@ async function loadClientIndex() {
     var r = await rwFetch('/api/library-index'); var j = await r.json();
     if (!r.ok) { body.innerHTML = '<div class="hh-empty">' + esc(j.error || 'Could not load the index.') + '</div>'; return; }
     _cx.data = j;
-    setBadge('clientindex', (j.counts.needs || 0) + (j.counts.questions || 0) + (j.counts.sentToMe || 0));
+    setBadge('clientindex', (j.counts.needs || 0) + (j.counts.sentToMe || 0));
     if (j.running) cxStartPoll(); else cxStopPoll();
     if (_cx.view === 'review') return cxReviewLoad();
     if (_cx.view === 'detail' && _cx.detailKey) return cxOpen(_cx.detailKey);
@@ -10716,16 +10719,17 @@ function cxRender() {
   h += '<div id="cx-progress">' + (j.running ? cxProgressHtml(j.running) : '') + '</div>';
   var tile = function (key, label, count, hint) { return '<button class="cx-tile' + (_cx.filter === key ? ' on' : '') + '" onclick="cxFilter(\'' + key + '\')"><span class="cx-tl">' + label + '</span><span class="cx-tn">' + count + '</span><span class="cx-th">' + hint + '</span></button>'; };
   h += '<div class="cx-tiles">' +
-    tile('needs', 'Needs you', (c.needs || 0) + (c.questions || 0) + (c.sentToMe || 0), (c.needClients || 0) + ' clients' + (c.questions ? ', ' + c.questions + ' questions' : '') + (c.sentToMe ? ', ' + c.sentToMe + ' sent to you' : '')) +
+    tile('needs', 'Needs you', (c.needs || 0) + (c.sentToMe || 0), (c.needClients || 0) + ' client' + (c.needClients === 1 ? '' : 's') + (c.sentToMe ? ', ' + c.sentToMe + ' sent to you' : '')) +
     tile('all', 'All clients', c.all || 0, 'every folder, channel and row') +
-    tile('load', 'Load', c.load || 0, 'strong evidence') +
-    tile('review', 'Review', c.review || 0, 'a person says yes or no') +
-    tile('ignore', 'Ignore', c.ignore || 0, 'kept here, never loaded') + '</div>';
-  if (c.review || c.sentToMe) h += '<div class="cx-btns" style="margin:0 0 0.9rem;">' + (c.sentToMe ? '<button class="btn-primary" onclick="cxReview(true)">Sent to you (' + c.sentToMe + ')</button>' : '') + (c.review ? '<button class="' + (c.sentToMe ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="cxReview()">Review clients (' + c.review + ')</button>' : '') + '</div>';
-  if (c.load) h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="' + (c.review ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="cxLoadOpen()">Load clients into RestWerks</button></div>';
+    tile('load', 'Load', c.load || 0, 'sold lately or in Slack') +
+    tile('review', 'Only if needed', c.review || 0, 'nothing to do, My Andi can find them') +
+    tile('ignore', 'Ignore', c.ignore || 0, 'past clients, kept here') + '</div>';
+  if (c.sentToMe) h += '<div class="cx-btns" style="margin:0 0 0.9rem;">' + (c.sentToMe ? '<button class="btn-primary" onclick="cxReview(true)">Sent to you (' + c.sentToMe + ')</button>' : '') + '</div>';
+  if (c.review && _cx.filter === 'review') h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-ghost cx-opt" onclick="cxReview()">Go through them anyway</button></div>';
+  if (c.load) h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-primary" onclick="cxLoadOpen()">Load clients into RestWerks</button></div>';
   var qs = j.questions || [];
   if (qs.length) {
-    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.qOpen=!_cx.qOpen;cxRender();cxList();"><span>' + (_cx.qOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Questions for you</span><span class="cx-sub">Patterns the index does not know yet. Each answer becomes a rule for the next index.</span><span class="cx-need">' + qs.length + '</span></button>';
+    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.qOpen=!_cx.qOpen;cxRender();cxList();"><span>' + (_cx.qOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">File types and folders it does not know</span><span class="cx-sub">' + qs.length + ', optional. Nothing waits on these.</span></button>';
     if (_cx.qOpen) h += qs.map(function (q) {
       return '<div class="cx-q"><div>' + esc(q.text) + '</div><div class="cx-sub">For example ' + esc((q.examples || []).join(', ')) + '</div><div class="cx-btns">' +
         (q.options || []).map(function (o) { return '<button class="btn-ghost cx-opt" onclick="cxAnswer(\'' + cxJs(q.key) + '\',\'' + esc(o[0]) + '\')">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>';
