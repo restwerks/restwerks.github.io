@@ -1,4 +1,7 @@
-<!-- dashboard.html (Dashboard v1.100.0, 2026-12-27 CT) THE INDEX LOADS (Andy, Dec 27; pairs with portal 1.97.0, DEPLOY PORTAL FIRST):
+<!-- dashboard.html (Dashboard v1.101.0, 2026-12-28 CT) COMPANY DOCUMENTS (Andy, Dec 28; pairs with portal 1.98.0, DEPLOY PORTAL FIRST):
+Settings, Sources: a granted Microsoft site can be turned on for My Andi, with how many files it knows and has read, and every
+document in the Andi Company Documents folder with whether it was read. DEPLOY SIGNAL: the sidebar reads Dashboard v1.101.0.
+Prior: (Dashboard v1.100.0, 2026-12-27 CT) THE INDEX LOADS (Andy, Dec 27; pairs with portal 1.97.0, DEPLOY PORTAL FIRST):
 the Client Index gets Load clients (the next ten that can load cleanly, shown first, ticked, then loaded as households in one batch
 with Undo and Looks good) and Load this client on a client. A house's People tab lists phones and emails only iPoint knows as Not
 confirmed, each with Confirm (and whose) or Not theirs. DEPLOY SIGNAL: the sidebar reads Dashboard v1.100.0.
@@ -1820,7 +1823,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.100.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.101.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -3677,11 +3680,14 @@ function renderSources() {
     (ms.sites || []).forEach(function (s) {
       h += '<div class="src-row"><span><b>' + esc(s.label) + '</b> ' + esc(s.url) + '</span><span class="src-tag ' + (s.granted ? 'ok' : 'wait') + '">' + (s.granted ? 'Granted' : 'Not granted yet') + '</span>' +
         '<button class="btn-ghost" data-url="' + esc(s.url) + '" onclick="srcSite({remove:this.getAttribute(\'data-url\')})">Remove</button></div>';
+      if (s.granted) h += '<div class="src-row"><label style="display:flex;gap:0.5rem;align-items:center;cursor:pointer;"><input type="checkbox" data-url="' + esc(s.url) + '"' + (s.docs ? ' checked' : '') + ' onchange="srcDocs(this)" /> My Andi can answer your team from this site</label></div>' +
+        (s.docs ? srcClientFolderHtml(s, d) : '');
       if (!s.granted && s.grant_command) h += '<div class="src-cmd"><code>' + esc(s.grant_command) + '</code></div>';
     });
     h += '<div class="src-row"><input class="fld-input" id="src-site-label" placeholder="Name, like Install" style="max-width:9rem;" />' +
       '<input class="fld-input" id="src-site-url" placeholder="https://yourcompany.sharepoint.com/sites/Install" />' +
       '<button class="btn-primary" onclick="srcAddSite()">Add site</button></div>';
+    h += srcDocsHtml(d, ms);
     if ((ms.sites || []).some(function (s) { return !s.granted; })) h += '<button class="btn-ghost" onclick="srcSite({check:true})">Check again</button>';
     h += '<button class="btn-ghost" onclick="srcDisconnect(\'microsoft\')">Disconnect</button>';
   }
@@ -3741,6 +3747,42 @@ async function srcDisconnect(kind) {
 async function srcAddSite() {
   var url = (document.getElementById('src-site-url') || {}).value || '', label = (document.getElementById('src-site-label') || {}).value || '';
   await srcSite({ url: url.trim(), label: label.trim() });
+}
+// v1.101.0: company documents. What My Andi has read, and each official document, so a new handbook can be seen to have taken.
+// Only a shop whose client folder is not known is asked for it; a shop that set one can change it.
+function srcClientFolderHtml(s, d) {
+  var st = ((d.docs || {}).sites || []), need = st.some(function (x) { return x.notice; });
+  if (!need && !s.client_folder && !s.no_clients) return '';
+  return '<div class="src-note">Where are your client files on this site? My Andi knows those by name only and never opens them.</div><div class="src-row">' +
+    '<input class="fld-input" placeholder="General/Client Files" value="' + esc(s.client_folder || '') + '" />' +
+    '<button class="btn-ghost" data-url="' + esc(s.url) + '" onclick="srcSite({docs:this.getAttribute(\'data-url\'),on:true,client_folder:this.previousElementSibling.value})">Save</button>' +
+    '<button class="btn-ghost" data-url="' + esc(s.url) + '" onclick="srcNoClients(this)">' + (s.no_clients ? 'No client files here (set)' : 'No client files here') + '</button></div>';
+}
+function srcNoClients(el) {
+  if (!confirm('Are you sure this site has no client files? My Andi will read every file on it.')) return;
+  srcSite({ docs: el.getAttribute('data-url'), on: true, no_clients: true });
+}
+function srcDocsHtml(d, ms) {
+  if (!(ms.sites || []).some(function (s) { return s.docs; })) return '';
+  var x = d.docs || {}, st = x.sites || [], err = st.filter(function (s) { return s.error; })[0], note = st.filter(function (s) { return s.notice; })[0];
+  var listed = st.length && st.every(function (s) { return s.listed; }), last = st.map(function (s) { return s.synced_at; }).filter(Boolean).sort().pop();
+  var h = '<div class="src-note" style="margin-top:0.6rem;"><b>What My Andi can read.</b> ' + (!listed ? 'Still listing your files for the first time (' + (x.files || 0) + ' so far).' :
+    (x.files || 0) + ' files known, ' + (x.read || 0) + ' read' + (x.waiting ? ', ' + x.waiting + ' waiting' : '') + '. ' + (x.client ? x.client + ' are in client folders and are known by name only. ' : '') + (last ? 'Checked ' + new Date(last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '')) +
+    ' Codes and passwords are left out.</div>';
+  if (err) h += '<div class="set-readonly">Microsoft did not answer the last check: ' + esc(err.error) + '</div>';
+  if (note) h += '<div class="set-readonly">' + esc(note.notice) + '</div>';
+  var o = x.official || [];
+  h += '<div class="src-note"><b>Andi Company Documents</b> (these win when files disagree)</div>';
+  if (!o.length) h += '<div class="set-readonly">' + (listed ? 'No files there yet. Make a folder named _Andi Company Documents on the site and put your handbook in it.' : 'Looking for the folder.') + '</div>';
+  o.forEach(function (f) {
+    var ok = f.status === 'read';
+    h += '<div class="src-row"><span><b>' + esc(f.name) + '</b>' + (f.date ? ' ' + srcFmtDay(f.date) : '') + '</span><span class="src-tag ' + (ok ? 'ok' : 'wait') + '">' + (ok ? 'Read ' + srcFmtDate(f.read_at) : f.status === 'new' ? 'Reading soon' : 'Could not read' + (f.note ? ': ' + esc(f.note) : '')) + '</span></div>';
+  });
+  return h;
+}
+async function srcDocs(el) {
+  if (!el.checked && !confirm('Turn this off? My Andi stops answering from this site, and RestWerks deletes what it kept from it.')) { el.checked = true; return; }
+  await srcSite({ docs: el.getAttribute('data-url'), on: el.checked });
 }
 async function srcSite(body) {
   srcMsg('Working…');
