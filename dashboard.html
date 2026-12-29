@@ -1,5 +1,5 @@
-<!-- dashboard.html (Dashboard v1.102.1, 2026-12-29 CT) Client Index links read in dark mode (Andy: "that blue is hard to read").
-DEPLOY SIGNAL: the sidebar reads Dashboard v1.102.1.
+<!-- dashboard.html (Dashboard v1.103.0, 2026-12-29 CT) LOAD ALL (Andy: "build a load all and fix color now"): every ready client from the Client
+Index, 50 at a time, with progress and Stop. Client Index links read in dark mode. DEPLOY SIGNAL: the sidebar reads Dashboard v1.103.0.
 Prior: (Dashboard v1.102.0, 2026-12-28 CT) THE CLIENT LIST STOPS ASKING (Andy, Dec 28: "This is so many"; pairs with portal 1.99.0,
 DEPLOY PORTAL FIRST): Review reads Only if needed and has no pile to work through; Load is the main button. DEPLOY SIGNAL: the sidebar
 reads Dashboard v1.102.0.
@@ -1830,7 +1830,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.102.1</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.103.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -10921,15 +10921,17 @@ function cxPlanHtml(p, i, pick) {
 }
 function cxLoadPick(i, on) { var p = _cxl.plans[i]; if (!p) return; if (on) delete _cxl.off[p.key]; else _cxl.off[p.key] = true; cxLoadBtn(); }
 function cxLoadPicked() { return _cxl.plans.filter(function (p) { return !p.skip && !_cxl.off[p.key]; }).map(function (p) { return p.key; }); }
-function cxLoadBtn() { var b = document.getElementById('cx-load-go'), n = cxLoadPicked().length; if (b) { b.textContent = _cxl.busy ? 'Loading...' : 'Load ' + n + ' client' + (n === 1 ? '' : 's'); b.disabled = !n || _cxl.busy; } }
+function cxLoadBtn() { var b = document.getElementById('cx-load-go'), n = cxLoadPicked().length; if (b) { b.textContent = _cxl.busy ? 'Loading...' : 'Load ' + n + ' client' + (n === 1 ? '' : 's'); b.disabled = !n || _cxl.busy || !!_cxl.all; } var q = document.getElementById('cx-load-all'); if (q) q.disabled = _cxl.busy || !!_cxl.all; }
 function cxLoadRender() {
   var c = _cxl.counts, h = '<button class="btn-ghost" onclick="cxBack()">← Back to Client Index</button><div class="cx-card"><div class="cx-ttl">Load clients into RestWerks</div>' +
     '<div class="cx-sub">Each one becomes a household with its people, address and sales orders. Nothing is texted or emailed to anyone. Phones and emails from iPoint go on the house as not confirmed until your team confirms them.</div>' +
     (c ? '<div class="cx-sub">' + c.ready + ' ready · ' + c.check + ' need a look · ' + c.skipped + ' cannot load yet</div>' : '') + '</div>';
-  if (_cxl.done) h += '<div class="cx-confirm"><div><b>Loaded ' + _cxl.done.loaded.length + '.</b> ' + _cxl.done.loaded.map(function (x) { return '<a href="#" onclick="navToHousehold(' + parseInt(x.household_id, 10) + ');return false;">' + esc(x.name) + '</a>'; }).join(' · ') + '</div>' +
-    (_cxl.done.left || []).map(function (x) { return '<div class="cx-sub">Left out: ' + esc(x.name) + '. ' + esc(x.why) + '</div>'; }).join('') + '</div>';
+  if (_cxl.done) h += '<div class="cx-confirm"><div><b>Loaded ' + _cxl.done.loaded.length + '.</b> ' + (_cxl.done.loaded.length > 50 ? 'They are in Households.' : _cxl.done.loaded.map(function (x) { return '<a href="#" onclick="navToHousehold(' + parseInt(x.household_id, 10) + ');return false;">' + esc(x.name) + '</a>'; }).join(' · ')) + '</div>' +
+    (_cxl.done.left || []).slice(0, 50).map(function (x) { return '<div class="cx-sub">Left out: ' + esc(x.name) + '. ' + esc(x.why) + '</div>'; }).join('') + '</div>';
   h += '<div class="cx-sec"><div style="padding:0.7rem 0.9rem;"><b>' + (_cxl.one ? 'This client' : 'Next up') + '</b></div>' + (_cxl.plans.length ? _cxl.plans.map(function (p, i) { return cxPlanHtml(p, i, !p.skip); }).join('') : '<div class="cx-li cx-sub">Nothing is waiting to load.</div>') + '</div>';
-  if (_cxl.plans.some(function (p) { return !p.skip; })) h += '<div class="cx-btns"><button class="btn-primary" id="cx-load-go" onclick="cxLoadGo()"></button></div>';
+  if (_cxl.plans.some(function (p) { return !p.skip; })) h += '<div class="cx-btns"><button class="btn-primary" id="cx-load-go" onclick="cxLoadGo()"></button>' + (!_cxl.one && c && c.ready > 10 ? '<button class="btn-ghost" id="cx-load-all" onclick="_cxl.ask=true;cxLoadRender();">Load all ' + c.ready + '</button>' : '') + '</div>';
+  if (_cxl.all) h += '<div class="cx-confirm" id="cx-all-box">' + cxAllHtml() + '</div>';
+  else if (_cxl.ask && c) h += '<div class="cx-confirm"><div><b>Load all ' + c.ready + ' ready clients?</b> It runs in batches of 50, and each batch can be undone. Nothing is texted or emailed to anyone. Anyone you unchecked stays out. Keep this page open until it finishes.</div><div class="cx-btns" style="margin-top:0.6rem;"><button class="btn-primary" id="cx-all-yes" onclick="cxLoadAll()">Yes, load all</button><button class="btn-ghost" onclick="_cxl.ask=false;cxLoadRender();">Cancel</button></div></div>';
   h += '<div class="cx-msg" id="cx-load-msg">' + esc(_cxl.err || '') + '</div>';
   [['check', 'Need a look first', _cxl.check], ['skipped', 'Cannot load yet', _cxl.skipped]].forEach(function (g) {
     if (!g[2].length) return; var on = _cxl.show === g[0];
@@ -10949,8 +10951,34 @@ async function cxLoadPost(url, body) {
     return j;
   } catch (e) { _cxl.err = 'Connection error.'; return null; } finally { _cxl.busy = false; }
 }
-async function cxLoadGo() { var keys = cxLoadPicked(); if (!keys.length || _cxl.busy) return; var j = await cxLoadPost('/api/library-index/load', { keys: keys }); if (j) { _cxl.done = j; _cxl.one = null; _cxl.off = {}; } await cxLoadFetch(); }
-async function cxLoadUndo(id) { var j = await cxLoadPost('/api/library-index/loads/' + id + '/undo'); _cxl.done = null; if (j) _cxl.err = 'Undone. ' + j.removed + ' household' + (j.removed === 1 ? '' : 's') + ' removed' + (j.kept ? '; ' + j.kept + ' kept because someone has used or changed ' + (j.kept === 1 ? 'it' : 'them') : '') + '.'; await cxLoadFetch(); }
+async function cxLoadGo() { var keys = cxLoadPicked(); if (!keys.length || _cxl.busy || _cxl.all) return; var j = await cxLoadPost('/api/library-index/load', { keys: keys }); if (j) { _cxl.done = j; _cxl.one = null; _cxl.off = {}; } await cxLoadFetch(); }
+// v1.103.0: every ready client, 50 at a time (Andy, Dec 29: "build a load all"). Each batch is planned fresh, so a second
+// copy of someone just loaded is set aside instead of made twice. It stops on the first error and says how far it got.
+function cxAllHtml() { var a = _cxl.all; return '<b>Loading ' + a.loaded.length + ' of ' + a.total + '...</b> Keep this page open. <button class="btn-ghost cx-opt" onclick="_cxl.all.stop=true;this.disabled=true;this.textContent=\'Stopping after this batch\';"' + (a.stop ? ' disabled' : '') + '>' + (a.stop ? 'Stopping after this batch' : 'Stop') + '</button>'; }
+async function cxLoadAll() {
+  if (_cxl.all || _cxl.busy || !_cxl.counts) return;
+  var a = _cxl.all = { total: _cxl.counts.ready, loaded: [], left: [], stop: false }, tried = {}, err = '';
+  _cxl.ask = false; _cxl.done = null; _cxl.err = ''; cxLoadRender();
+  while (!a.stop) {
+    var keys = [];
+    try {
+      var r = await rwFetch('/api/library-index/load-plan?n=50'), j = await r.json();
+      if (!r.ok) { err = j.error || 'Could not load the next batch.'; break; }
+      keys = (j.plans || []).filter(function (p) { return !p.skip && !_cxl.off[p.key] && !tried[p.key]; }).map(function (p) { return p.key; });
+    } catch (e) { err = 'Connection error.'; break; }
+    if (!keys.length) break;
+    keys.forEach(function (k) { tried[k] = true; });
+    var out = await cxLoadPost('/api/library-index/load', { keys: keys });
+    if (!out) { err = _cxl.err || 'That did not work.'; break; }
+    a.loaded = a.loaded.concat(out.loaded || []); a.left = a.left.concat(out.left || []);
+    var box = document.getElementById('cx-all-box'); if (box) box.innerHTML = cxAllHtml();
+    cxLoadBtn();
+  }
+  _cxl.all = null; _cxl.done = a.loaded.length ? { loaded: a.loaded, left: a.left } : null;
+  _cxl.err = err ? 'Stopped after ' + a.loaded.length + '. ' + err.replace(/[.\s]*$/, '.') + ' Press Load all to go on.' : '';
+  await cxLoadFetch();
+}
+async function cxLoadUndo(id) { if (_cxl.all) return; var j = await cxLoadPost('/api/library-index/loads/' + id + '/undo'); _cxl.done = null; if (j) _cxl.err = 'Undone. ' + j.removed + ' household' + (j.removed === 1 ? '' : 's') + ' removed' + (j.kept ? '; ' + j.kept + ' kept because someone has used or changed ' + (j.kept === 1 ? 'it' : 'them') : '') + '.'; await cxLoadFetch(); }
 async function cxLoadKeep(id) { await cxLoadPost('/api/library-index/loads/' + id + '/keep'); await cxLoadFetch(); }
 // Send to a teammate (Andy, Nov 1): pick who and add a note. The trail of who sent what, and the answer, stays here.
 var _cxTeam = null;
