@@ -1,4 +1,6 @@
-<!-- dashboard.html (Dashboard v1.102.0, 2026-12-28 CT) THE CLIENT LIST STOPS ASKING (Andy, Dec 28: "This is so many"; pairs with portal 1.99.0,
+<!-- dashboard.html (Dashboard v1.102.1, 2026-12-29 CT) Client Index links read in dark mode (Andy: "that blue is hard to read").
+DEPLOY SIGNAL: the sidebar reads Dashboard v1.102.1.
+Prior: (Dashboard v1.102.0, 2026-12-28 CT) THE CLIENT LIST STOPS ASKING (Andy, Dec 28: "This is so many"; pairs with portal 1.99.0,
 DEPLOY PORTAL FIRST): Review reads Only if needed and has no pile to work through; Load is the main button. DEPLOY SIGNAL: the sidebar
 reads Dashboard v1.102.0.
 Prior: (Dashboard v1.101.0, 2026-12-28 CT) COMPANY DOCUMENTS (Andy, Dec 28; pairs with portal 1.98.0, DEPLOY PORTAL FIRST):
@@ -1678,6 +1680,8 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
 .cx-q { padding:0.7rem 0.9rem 0.8rem 2rem;border-top:1px solid var(--border);font-size:0.84rem; }
 .cx-btns { display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;align-items:center; }
 .cx-opt { border:1px solid var(--border) !important;border-radius:8px !important;padding:0.45rem 0.8rem !important;color:var(--ink) !important; }
+#cx-body a { color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px; }
+#cx-body a:hover { color:var(--green); }
 .cx-confirm { border:1px solid var(--brand);border-radius:10px;padding:0.8rem 0.9rem;margin:0.4rem 0 0.9rem;font-size:0.84rem; }
 .cx-warn { border:1px solid var(--red);background:var(--red-bg);color:var(--red);border-radius:10px;padding:0.6rem 0.9rem;margin:0.4rem 0 0.9rem;font-size:0.82rem; }
 .cx-run { display:flex;gap:0.7rem;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:0.7rem 0.9rem;margin-bottom:0.9rem;font-size:0.84rem; }
@@ -1826,7 +1830,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.102.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.102.1</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
