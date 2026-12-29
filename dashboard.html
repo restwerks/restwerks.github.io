@@ -1,4 +1,7 @@
-<!-- dashboard.html (Dashboard v1.103.0, 2026-12-29 CT) LOAD ALL (Andy: "build a load all and fix color now"): every ready client from the Client
+<!-- dashboard.html (Dashboard v1.104.0, 2026-12-29 CT) THE CLIENT INDEX AT A GLANCE (Andy: "it should be a dashboard to what has and hasnt";
+pairs with portal 1.100.0, DEPLOY PORTAL FIRST): who is in RestWerks, who is not and why, then the list; scan details fold away.
+DEPLOY SIGNAL: the sidebar reads Dashboard v1.104.0.
+Prior: (Dashboard v1.103.0, 2026-12-29 CT) LOAD ALL (Andy: "build a load all and fix color now"): every ready client from the Client
 Index, 50 at a time, with progress and Stop. Client Index links read in dark mode. DEPLOY SIGNAL: the sidebar reads Dashboard v1.103.0.
 Prior: (Dashboard v1.102.0, 2026-12-28 CT) THE CLIENT LIST STOPS ASKING (Andy, Dec 28: "This is so many"; pairs with portal 1.99.0,
 DEPLOY PORTAL FIRST): Review reads Only if needed and has no pile to work through; Load is the main button. DEPLOY SIGNAL: the sidebar
@@ -1663,6 +1666,12 @@ select.fld-input { appearance:auto;cursor:pointer; }
 .cx-tile { display:flex;flex-direction:column;gap:0.15rem;align-items:flex-start;text-align:left;padding:0.8rem;border-radius:10px;border:1px solid var(--border);background:var(--canvas);color:var(--ink);cursor:pointer;font-family:inherit;min-height:84px; }
 .cx-tile.on { border:2px solid var(--brand);background:var(--brand-light); }
 body.dark .cx-tile.on { background:var(--canvas-warm); }
+.cx-glance { border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:0.9rem; }
+.cx-headline { font-size:1.05rem;color:var(--ink-mid); } .cx-glance .cx-btns { margin-top:0.9rem; } .cx-headline b { font-size:1.9rem;font-weight:700;color:var(--ink);margin-right:0.15rem; }
+.cx-prog { height:10px;border-radius:5px;background:var(--border);overflow:hidden;margin:0.6rem 0 0.8rem; } .cx-prog div { height:10px;background:var(--brand); }
+.cx-whyrow { display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center; }
+.cx-pill { border:1px solid var(--border);background:var(--canvas);color:var(--ink);border-radius:999px;padding:0.35rem 0.75rem;font-size:0.78rem;font-family:inherit;cursor:pointer; } .cx-pill.on { border-color:var(--brand);box-shadow:0 0 0 1px var(--brand); }
+.cx-go { border:0;cursor:pointer;font-family:inherit; } .cx-go:hover { text-decoration:underline; }
 .cx-tl { font-size:0.74rem;color:var(--ink-mid); } .cx-tn { font-size:1.5rem;font-weight:700; } .cx-th { font-size:0.68rem;color:var(--ink-soft); }
 .cx-chip { display:inline-block;padding:2px 9px;border-radius:999px;font-size:0.7rem;font-weight:600;white-space:nowrap; }
 .cx-load { background:var(--green-bg);color:var(--green); } .cx-review { background:#fdf1dc;color:#9a5a00; } .cx-ignore { background:var(--canvas-warm);color:var(--ink-soft);border:1px solid var(--border); }
@@ -1670,7 +1679,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
 .cx-need { display:inline-flex;min-width:22px;height:22px;padding:0 7px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:11px;background:var(--red);color:#fff;font-size:0.72rem;font-weight:700; }
 .cx-search { display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:0.4rem 0 0.7rem; } .cx-search .fld-input { flex:1 1 16rem; }
 .cx-list { border:1px solid var(--border);border-radius:10px;overflow:hidden; }
-.cx-row { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,0.9fr) minmax(0,2.6fr) minmax(0,1.3fr) 70px;gap:0.8rem;padding:0.7rem 0.9rem;border-top:1px solid var(--border);align-items:center;cursor:pointer; }
+.cx-row { display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,0.9fr) minmax(0,1.9fr);gap:0.8rem;padding:0.7rem 0.9rem;border-top:1px solid var(--border);align-items:center;cursor:pointer; }
 .cx-row:hover { background:var(--canvas); } .cx-row.cx-hdr { border-top:0;cursor:default;font-size:0.66rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);background:var(--canvas); }
 .cx-name { font-weight:600;font-size:0.88rem; } .cx-why { font-size:0.78rem;color:var(--ink-mid);line-height:1.4; }
 .cx-sec { border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;overflow:hidden; }
@@ -1830,7 +1839,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.103.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.104.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -10671,8 +10680,17 @@ initPwEyes();
 // Review or Ignore with the reasons, and a Needs you count. Phase 1 reads names and dates only and writes nothing
 // to a household; Yes is recorded and loads in a later step.
 window._cx = window._cx || null;
-var _cx = { filter: 'all', q: '', data: null, rows: [], total: 0, poll: null, view: 'list', cards: [], ci: 0, confirm: false, joinConfirm: false, open: {}, qOpen: false, notesOpen: false, joinOpen: false, seq: 0 };
-var CX_STATUS = { load: 'Load', review: 'Only if needed', ignore: 'Ignore' };
+var _cx = { filter: 'active', scanOpen: false, q: '', data: null, rows: [], total: 0, poll: null, view: 'list', cards: [], ci: 0, confirm: false, joinConfirm: false, open: {}, qOpen: false, notesOpen: false, joinOpen: false, seq: 0 };
+var CX_STATUS = { load: 'Current client', review: 'Only if needed', ignore: 'Past client' };
+function cxN(n) { return Number(n || 0).toLocaleString('en-US'); }
+function _cxReady(c) { return ((c.reasons || []).filter(function (x) { return x.key === 'ready'; })[0] || { n: 0 }).n; }
+// A row's own words: in RestWerks (opens the house), or not and why.
+function cxState(c) {
+  if (c.state === 'in') return '<button class="cx-chip cx-load cx-go" title="Open the household" onclick="event.stopPropagation();navToHousehold(' + parseInt(c.household_id, 10) + ')">In RestWerks</button>';
+  if (c.state === 'waiting') return '<span class="cx-chip cx-review">Not in yet</span><div class="cx-sub" title="' + esc(c.reason_text || '') + '">' + esc(c.reason || '') + '</div>';
+  if (c.state === 'removed') return '<span class="cx-chip cx-ignore">Removed</span>';
+  return '<span class="cx-chip cx-ignore">' + esc(CX_STATUS[c.status] || c.status) + '</span>';
+}
 function cxJs(s) { return esc(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
 function cxChip(s) { return '<span class="cx-chip cx-' + esc(s) + '">' + esc(CX_STATUS[s] || s) + '</span>'; }
 function cxWhen(iso) { if (!iso) return ''; var d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }); }
@@ -10712,9 +10730,9 @@ function cxProgressHtml(run) {
 function cxRender() {
   var j = _cx.data, body = document.getElementById('cx-body'); if (!j) return;
   var c = j.counts || {}, last = j.done;
-  var h = '<div class="cx-head"><div><div class="cx-sub">' + (last ? 'Last indexed ' + esc(cxWhen(last.finished_at)) + ' by ' + esc(last.started_by || '') + (last.partial ? ' · <b>partial</b>, run again to finish' : '') : 'Not indexed yet') +
-    ' · SharePoint, Slack, iPoint, OvrC · nothing loads until a person says so</div></div>' +
-    (j.running && !(j.running.updated_at && Date.now() - new Date(j.running.updated_at).getTime() > 4 * 60 * 1000) ? '' : '<button class="btn-primary" onclick="cxRun()">' + (last ? 'Run full rescan' : 'Run the index') + '</button>') + '</div>';
+  var h = '<div class="cx-head"><div><div class="cx-sub">' + (last ? 'Last scanned ' + esc(cxWhen(last.finished_at)) + ' by ' + esc(last.started_by || '') + (last.partial ? ' · <b>partial</b>, run again to finish' : '') : 'Not indexed yet') +
+    ' · SharePoint, Slack, iPoint, OvrC</div></div>' +
+    (j.running && !(j.running.updated_at && Date.now() - new Date(j.running.updated_at).getTime() > 4 * 60 * 1000) ? '' : '<button class="' + (last ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="cxRun()">' + (last ? 'Run full rescan' : 'Run the index') + '</button>') + '</div>';
   if (j.last && j.last.status === 'failed') h += '<div class="cx-warn">The last index stopped: ' + esc(j.last.error || 'unknown error') + '</div>';
   if (j.last && j.last.status === 'interrupted') h += '<div class="cx-warn">' + esc(j.last.error || 'The last index was cut off.') + '</div>';
   if (j.last && j.last.status === 'partial') h += '<div class="cx-warn">' + esc(j.last.error || 'The last index did not finish, so the one before it was kept.') + '</div>';
@@ -10722,15 +10740,28 @@ function cxRender() {
     '<div class="cx-btns"><button class="btn-primary" onclick="cxRun(true)">Run the full rescan</button><button class="btn-ghost" onclick="_cx.confirm=false;cxRender();cxList();">Cancel</button></div></div>';
   h += '<div id="cx-progress">' + (j.running ? cxProgressHtml(j.running) : '') + '</div>';
   var tile = function (key, label, count, hint) { return '<button class="cx-tile' + (_cx.filter === key ? ' on' : '') + '" onclick="cxFilter(\'' + key + '\')"><span class="cx-tl">' + label + '</span><span class="cx-tn">' + count + '</span><span class="cx-th">' + hint + '</span></button>'; };
+  // v1.104.0: who is in RestWerks and who is not, first (Andy, Dec 29).
+  var s0 = c.state || { in: 0, waiting: 0, review: 0, ignore: 0, removed: 0 }, act = s0.in + s0.waiting, pct = act ? Math.round(s0.in / act * 100) : 0;
+  if (act) {
+    h += '<div class="cx-glance"><div class="cx-headline"><b>' + cxN(s0.in) + '</b> of ' + cxN(act) + ' current clients are in RestWerks</div>' +
+      '<div class="cx-prog" role="img" aria-label="' + pct + ' percent in RestWerks"><div style="width:' + (s0.waiting && pct > 99 ? 99 : pct) + '%;"></div></div>';
+    if (s0.waiting) h += '<div class="cx-whyrow"><span class="cx-sub">' + cxN(s0.waiting) + ' not in yet:</span>' + (c.reasons || []).map(function (x) {
+      return '<button class="cx-pill' + (_cx.filter === 'why:' + x.key ? ' on' : '') + '" onclick="cxFilter(\'why:' + esc(x.key) + '\')">' + esc(x.label) + ' <b>' + cxN(x.n) + '</b></button>'; }).join('') + '</div>';
+    h += '<div class="cx-btns">' + (_cxReady(c) ? '<button class="btn-primary" onclick="cxLoadOpen()">Load ' + cxN(_cxReady(c)) + ' ready client' + (_cxReady(c) === 1 ? '' : 's') + '</button>' : '<button class="btn-ghost cx-opt" onclick="cxLoadOpen()">Past loads and undo</button>') +
+      (c.sentToMe ? '<button class="btn-primary" onclick="cxReview(true)">Sent to you (' + c.sentToMe + ')</button>' : '') +
+      (c.needs ? '<button class="btn-ghost cx-opt" onclick="cxFilter(\'needs\')">Questions on ' + (c.needClients || 0) + ' client' + (c.needClients === 1 ? '' : 's') + '</button>' : '') + '</div></div>';
+  }
   h += '<div class="cx-tiles">' +
-    tile('needs', 'Needs you', (c.needs || 0) + (c.sentToMe || 0), (c.needClients || 0) + ' client' + (c.needClients === 1 ? '' : 's') + (c.sentToMe ? ', ' + c.sentToMe + ' sent to you' : '')) +
-    tile('all', 'All clients', c.all || 0, 'every folder, channel and row') +
-    tile('load', 'Load', c.load || 0, 'sold lately or in Slack') +
-    tile('review', 'Only if needed', c.review || 0, 'nothing to do, My Andi can find them') +
-    tile('ignore', 'Ignore', c.ignore || 0, 'past clients, kept here') + '</div>';
-  if (c.sentToMe) h += '<div class="cx-btns" style="margin:0 0 0.9rem;">' + (c.sentToMe ? '<button class="btn-primary" onclick="cxReview(true)">Sent to you (' + c.sentToMe + ')</button>' : '') + '</div>';
-  if (c.review && _cx.filter === 'review') h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-ghost cx-opt" onclick="cxReview()">Go through them anyway</button></div>';
-  if (c.load) h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-primary" onclick="cxLoadOpen()">Load clients into RestWerks</button></div>';
+    tile('in', 'In RestWerks', cxN(s0.in), 'loaded, in Households') +
+    tile('waiting', 'Not in yet', cxN(s0.waiting), 'current clients') +
+    tile('later', 'Only if needed', cxN(s0.review), 'My Andi can find them') +
+    tile('past', 'Past clients', cxN(s0.ignore), 'kept here, not loaded') +
+    tile('all', 'Everyone', cxN(c.all || 0), 'every client found') + '</div>';
+  if (s0.review && _cx.filter === 'later') h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-ghost cx-opt" onclick="cxReview()">Go through them anyway</button></div>';
+  h += '<div class="cx-search"><input class="fld-input" id="cx-q" placeholder="Search everyone by name, town or channel" value="' + esc(_cx.q) + '" oninput="cxSearch(this.value)"><span class="cx-sub" id="cx-count"></span></div>';
+  h += '<div class="cx-list" id="cx-list"><div class="hh-empty">Loading...</div></div>';
+  h += '<div class="cx-sec" style="margin-top:0.9rem;"><button class="cx-sec-h" onclick="_cx.scanOpen=!_cx.scanOpen;cxRender();cxList();"><span>' + (_cx.scanOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Scan details</span><span class="cx-sub">What the last scan read, Slack channels and file types. Nothing here waits on you.</span></button></div>';
+  if (!_cx.scanOpen) { body.innerHTML = h; return; }
   var qs = j.questions || [];
   if (qs.length) {
     h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.qOpen=!_cx.qOpen;cxRender();cxList();"><span>' + (_cx.qOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">File types and folders it does not know</span><span class="cx-sub">' + qs.length + ', optional. Nothing waits on these.</span></button>';
@@ -10762,30 +10793,28 @@ function cxRender() {
     }
     h += '</div>';
   }
-  h += '<div class="cx-search"><input class="fld-input" id="cx-q" placeholder="Search by name, town, channel or reason" value="' + esc(_cx.q) + '" oninput="cxSearch(this.value)"><span class="cx-sub" id="cx-count"></span></div>';
-  h += '<div class="cx-list" id="cx-list"><div class="hh-empty">Loading...</div></div>';
   body.innerHTML = h;
 }
 var _cxT = null;
 function cxMore() { _cx.more = true; _cx.moreSeq = _cx.listKey; cxList(); }
 function cxSearch(v) { _cx.q = v; clearTimeout(_cxT); _cxT = setTimeout(cxList, 250); }
-function cxFilter(k) { _cx.filter = k; cxRender(); cxList(); }
+function cxFilter(k) { _cx.filter = _cx.filter === k ? 'active' : k; cxRender(); cxList(); }
 async function cxList() {
   var el = document.getElementById('cx-list'); if (!el) return;
   var seq = ++_cx.seq;
   try {
     var more = _cx.more && _cx.moreSeq === _cx.listKey; var off = more ? _cx.rows.length : 0;
     _cx.listKey = _cx.filter + '|' + _cx.q;
-    var r = await rwFetch('/api/library-index/clients?filter=' + encodeURIComponent(_cx.filter) + '&q=' + encodeURIComponent(_cx.q) + '&limit=300&offset=' + off);
+    var ff = _cx.q.trim() ? 'all' : _cx.filter; // a search looks at everyone
+    var r = await rwFetch('/api/library-index/clients?filter=' + encodeURIComponent(ff) + '&q=' + encodeURIComponent(_cx.q) + '&limit=300&offset=' + off);
     var j = await r.json(); if (seq !== _cx.seq) return;
     if (!r.ok) { el.innerHTML = '<div class="hh-empty">' + esc(j.error || 'Could not load.') + '</div>'; return; }
     _cx.rows = (off ? _cx.rows : []).concat(j.clients || []); _cx.total = j.total || 0; _cx.more = false;
-    var cnt = document.getElementById('cx-count'); if (cnt) cnt.textContent = 'Showing ' + _cx.rows.length + ' of ' + _cx.total;
+    var cnt = document.getElementById('cx-count'); if (cnt) cnt.textContent = 'Showing ' + cxN(_cx.rows.length) + ' of ' + cxN(_cx.total) + (ff === 'active' ? ' current clients' : '');
     if (!_cx.rows.length) { el.innerHTML = '<div class="hh-empty">' + (_cx.data && _cx.data.done ? 'Nothing here.' : 'Run the index to see your clients.') + '</div>'; return; }
-    el.innerHTML = '<div class="cx-row cx-hdr"><div>Client</div><div>Status</div><div>Why</div><div>Found in</div><div style="text-align:right;">Needs you</div></div>' + _cx.rows.map(function (c) {
-      return '<div class="cx-row" onclick="cxOpen(\'' + cxJs(c.client_key) + '\')"><div><div class="cx-name">' + esc(c.name) + '</div><div class="cx-sub">' + esc(c.place || '') + (c.household_id ? ' · in RestWerks' : '') + '</div></div>' +
-        '<div>' + cxChip(c.status) + '</div><div class="cx-why">' + esc(c.why || '') + '</div><div class="cx-sub">' + esc((c.found || []).join(' · ')) + '</div>' +
-        '<div style="text-align:right;">' + (c.needs ? '<span class="cx-need">' + c.needs + '</span>' : '') + '</div></div>';
+    el.innerHTML = '<div class="cx-row cx-hdr"><div>Client</div><div>In RestWerks?</div><div>Last sold</div><div>Found in</div></div>' + _cx.rows.map(function (c) {
+      return '<div class="cx-row" onclick="cxOpen(\'' + cxJs(c.client_key) + '\')"><div><div class="cx-name">' + esc(c.name) + '</div><div class="cx-sub">' + esc(c.place || '') + '</div></div>' +
+        '<div>' + cxState(c) + '</div><div class="cx-why">' + esc(cxDay(c.last_sale)) + '</div><div class="cx-sub">' + esc((c.found || []).join(' · ')) + '</div></div>';
     }).join('') + (_cx.rows.length < _cx.total ? '<div style="padding:0.7rem;text-align:center;"><button class="btn-ghost cx-opt" onclick="cxMore()">Show more (' + (_cx.total - _cx.rows.length) + ' left)</button></div>' : '');
   } catch (e) { el.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
 }
