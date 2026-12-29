@@ -1,4 +1,6 @@
-<!-- dashboard.html (Dashboard v1.104.0, 2026-12-29 CT) THE CLIENT INDEX AT A GLANCE (Andy: "it should be a dashboard to what has and hasnt";
+<!-- dashboard.html (Dashboard v1.104.1, 2026-12-29 CT) The load list says when a client is a place or company (pairs with portal 1.101.0).
+DEPLOY SIGNAL: the sidebar reads Dashboard v1.104.1.
+Prior: (Dashboard v1.104.0, 2026-12-29 CT) THE CLIENT INDEX AT A GLANCE (Andy: "it should be a dashboard to what has and hasnt";
 pairs with portal 1.100.0, DEPLOY PORTAL FIRST): who is in RestWerks, who is not and why, then the list; scan details fold away.
 DEPLOY SIGNAL: the sidebar reads Dashboard v1.104.0.
 Prior: (Dashboard v1.103.0, 2026-12-29 CT) LOAD ALL (Andy: "build a load all and fix color now"): every ready client from the Client
@@ -1839,7 +1841,7 @@ body.dark .cx-review { background:#3b2c12;color:#f5cf8e; }
       <div class="user-menu">
         <div class="user-menu-item" onclick="openUserSettings(event)">⚙&nbsp; Settings</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">⎋&nbsp; Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.104.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.68rem;color:rgba(255,255,255,0.35);">Dashboard v1.104.1</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -10939,7 +10941,7 @@ async function cxLoadFetch() {
   } catch (e) { document.getElementById('cx-body').innerHTML = '<div class="hh-empty">Connection error.</div>'; }
 }
 function cxPlanHtml(p, i, pick) {
-  var a = p.address, who = (p.people || []).map(function (x) { return x.first + ' ' + x.last; }).join(', ');
+  var a = p.address, who = (p.people || []).map(function (x) { return x.first + ' ' + x.last; }).join(', ') || (p.no_people ? 'A place or company, nobody on it yet' : '');
   return '<div class="cx-li" style="align-items:flex-start;gap:0.7rem;">' + (pick ? '<input type="checkbox" style="margin-top:0.25rem;" aria-label="Load ' + esc(p.name) + '"' + (_cxl.off[p.key] ? '' : ' checked') + ' onchange="cxLoadPick(' + i + ',this.checked)">' : '') +
     '<div style="flex:1;min-width:0;"><b>' + esc(p.name) + '</b>' + (p.skip ? '<div class="cx-sub">' + esc(p.skip) + '</div>' :
     '<div>' + esc(a ? [a.street, a.city, a.state, a.zip].filter(Boolean).join(', ') : 'No address chosen') + '</div>' +
