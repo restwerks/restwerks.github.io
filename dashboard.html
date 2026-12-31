@@ -1,4 +1,7 @@
-<!-- dashboard.html (Dashboard v1.105.1, 2026-12-31 CT) TEAMMATE NAMES ARE GRAY (Andy, Dec 31): in a thread the bubble already carries the
+<!-- dashboard.html (Dashboard v1.106.0, 2026-12-31 CT) FIX A CLIENT IN THE COMPANY INDEX (Andy, Dec 31; pairs with portal 1.103.0, DEPLOY
+PORTAL FIRST): a client that did not load is fixed on its own page: pick or type the address, tick several homes, say same or different
+house, fix the name, then Next client. DEPLOY SIGNAL: the person menu reads v1.106.0.
+Prior: (Dashboard v1.105.1, 2026-12-31 CT) TEAMMATE NAMES ARE GRAY (Andy, Dec 31): in a thread the bubble already carries the
 person's own color, so the name above it is the same soft gray as the client's. Andi stays green. DEPLOY SIGNAL: the person menu reads v1.105.1.
 Prior: (Dashboard v1.105.0, 2026-12-29 CT) THE REDESIGN, SHIP 1 (Andy, Dec 29; pairs with portal 1.102.0, DEPLOY PORTAL
 FIRST): a new look on every section; an icon bar each person can reorder by dragging (saved on their login); Conversations keeps its
@@ -1961,6 +1964,14 @@ body { -webkit-font-smoothing:auto; }
 }
 @media (min-width: 769px) and (max-width: 1240px) { :is(#panel-conversations,#panel-tickets) .detail-name { flex:1 1 auto;min-width:7rem; } :is(#panel-conversations,#panel-tickets) .detail-meta { min-width:0;overflow:hidden;text-overflow:ellipsis; } :is(#panel-conversations,#panel-tickets) .detail-header > div:last-child { min-width:0; } :is(#panel-conversations,#panel-tickets) .detail-header button { flex-shrink:0; } }
 @media (min-width: 769px) and (max-width: 1100px) { #hd-body .hd-tabs { width:140px; } .cv-tabs { gap:7px; } :is(#panel-conversations,#panel-tickets) .equipment-panel { width:min(var(--rail-w,320px),320px); } #conv-list-view, #ticket-list-view, #hh-list-view, .side-list, .ma-side, .set-side { width:min(var(--list-w,250px),250px); } }
+/* v1.106.0: fix a client on its own page */
+.cxf { border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.9rem;display:flex;flex-direction:column;gap:0.6rem;max-width:760px; }
+.cxf-t { font-size:1rem;font-weight:600;color:var(--ink);display:flex;gap:0.8rem;align-items:baseline;flex-wrap:wrap; } .cxf-t .cx-sub { font-weight:400; } .cxf-l { font-size:0.8125rem;font-weight:600;color:var(--ink-mid);margin-top:0.4rem; }
+.cxf-near, .cxf-r { display:flex;gap:0.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap; } .cxf-near { border:1px solid var(--border);border-radius:6px;padding:0.7rem 0.8rem;font-size:0.9rem; } .cxf-r { border-bottom:1px solid var(--border);padding:0.35rem 0;font-size:0.875rem; } .cxf-r > span:first-child { flex:1 1 14rem;min-width:0;overflow-wrap:anywhere; } .cxf-r .cx-sub, .cxf-a .cx-sub { display:block; }
+.cxf-a { display:flex;gap:0.7rem;align-items:flex-start;border:1px solid var(--border);border-radius:6px;padding:0.65rem 0.8rem;font-size:0.9rem;cursor:pointer; } .cxf-a > input[type=checkbox] { margin-top:0.2rem;width:16px;height:16px;flex:none; } .cxf-a:hover { background:var(--canvas-warm); } .cxf-a.on { border-color:var(--ink-soft);background:var(--canvas-warm); } .cxf-a b { font-weight:600;overflow-wrap:anywhere; }
+.cxf-new { flex-wrap:wrap;cursor:default;align-items:center; } .cxf-new:hover { background:none; } .cxf-new input { min-width:0;flex:1 1 9rem; }
+.cxf-on, .cxf-on:hover { background:var(--btn) !important;color:var(--btn-ink) !important; }
+.cxf-h { display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;font-size:0.875rem; } .cxf-h label { white-space:nowrap; } .cxf-s { flex:1 1 9rem;font-weight:600; } .cxf-h .fld-input { flex:1 1 12rem;max-width:16rem; } .cxf-sel { width:auto;max-width:15rem;flex:0 1 auto; } .cxf-q { color:var(--amber); }
 </style>
 </head>
 <body data-panel="dashboard">
@@ -2094,7 +2105,7 @@ body { -webkit-font-smoothing:auto; }
         <div class="user-menu-item nav-mode" onclick="toggleMode()" id="um-mode">Switch to light</div>
         <div class="user-menu-item nav-reset" onclick="rwResetMenu(event)">Reset menu order</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.105.1</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.106.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -11400,7 +11411,7 @@ async function cxBadge() {
 function cxShowNav() { var n = document.getElementById('nav-clientindex'); if (n) n.style.display = rwCan('imports') ? '' : 'none'; if (rwCan('imports')) cxBadge(); if (typeof cxIfOpen === 'function') cxIfOpen(); }
 async function loadClientIndex() {
   var body = document.getElementById('cx-body');
-  if (!rwCan('imports')) { body.innerHTML = '<div class="hh-empty">The Client Index needs the imports permission. An owner can give it in Settings, Team.</div>'; return; }
+  if (!rwCan('imports')) { body.innerHTML = '<div class="hh-empty">The Company Index needs the imports permission. An owner can give it in Settings, Team.</div>'; return; }
   _cx.view = _cx.view === 'review' ? 'review' : 'list';
   try {
     var r = await rwFetch('/api/library-index'); var j = await r.json();
@@ -11565,7 +11576,8 @@ async function cxOpen(key) {
   try {
     var r = await rwFetch('/api/library-index/clients/' + encodeURIComponent(key)); var j = await r.json();
     if (!r.ok) { body.innerHTML = '<div class="hh-empty">' + esc(j.error || 'Not found.') + '</div>'; return; }
-    _cx.client = j.client; cxDetail();
+    if (_cx.detailKey !== key) return; // another client was opened while this one loaded
+    _cx.client = j.client; await cxfLoad(key); if (_cx.view === 'detail' && _cx.detailKey === key) { cxDetail(); var sm2 = document.querySelector('#settings-body .set-main'); if (sm2) sm2.scrollTop = 0; }
   } catch (e) { body.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
 }
 function cxBack() { _cx.view = 'list'; _cx.detailKey = null; cxRender(); cxList(); }
@@ -11598,10 +11610,10 @@ function cxSecs(c) {
 function cxDetail() {
   var c = _cx.client, body = document.getElementById('cx-body'); if (!c) return;
   var S = cxSecs(c);
-  var h = '<button class="btn-ghost" onclick="cxBack()">← Back to Client Index</button>';
+  var h = '<button class="btn-ghost" onclick="cxBack()">← Back to Company Index</button>';
   h += '<div class="cx-card"><div class="cx-ttl">' + esc(c.name) + ' ' + cxChip(c.status) + (c.household_id ? ' <button class="btn-ghost" onclick="navToHousehold(' + parseInt(c.household_id, 10) + ')">Open household</button>' : ' <span class="cx-chip cx-ignore">Not in RestWerks yet</span>') + '</div>' +
     '<div class="cx-sub">' + esc(c.place || '') + (c.place ? ' · ' : '') + esc(c.why || '') + '</div>' +
-    (c.ask ? '<div class="cx-ask">' + esc(c.ask) + '</div>' : '') + cxDecideBtns(c) +
+    (c.ask ? '<div class="cx-ask">' + esc(c.ask) + '</div>' : '') + (_cxf && _cxf.key === c.client_key && (_cxf.done || _cxf.d.open || _cxf.d.same_as) ? cxfHtml() + (_cxf.d.open ? '' : cxDecideBtns(c)) : cxDecideBtns(c)) +
     (c.decision ? '<div class="cx-sub">' + esc({ yes: 'Marked yes', no: 'Marked not a client', unsure: 'Left for later', belongs: 'Marked as another client\'s' }[c.decision] || c.decision) + ' by ' + esc(c.decided_by || '') + ' ' + esc(cxWhen(c.decided_at)) + ' · <button class="btn-ghost" onclick="cxDecide(\'' + cxJs(c.client_key) + '\',\'clear\')">Clear</button></div>' : '') +
     cxSendHtml(c) + '<div class="cx-msg" id="cx-dec-err"></div></div>';
   h += S.map(function (s) {
@@ -11615,6 +11627,131 @@ function cxDetail() {
   }).join('');
   h += '<div class="cx-sub" style="margin-top:0.8rem;">The index reads names and dates only. Loading makes the household with its people, address and sales orders. Reading the documents for equipment is a separate step.</div>';
   body.innerHTML = h;
+}
+// ── v1.106.0 FIX IT HERE (Andy, Dec 31: "I should be able to select or correct the confusion in company index"). Whatever stopped a
+// client from loading is answered on its own page (portal 1.103.0). One address ticked is the house; more than one makes a home of
+// each. An older portal has no fix route, and the page then keeps its old Load button.
+var _cxf = null;
+function cxfPile() { return /^why:[a-z]+$/.test(_cx.filter) ? _cx.filter.slice(4) : ''; }
+async function cxfLoad(key) {
+  _cxf = null;
+  try {
+    var r = await rwFetch('/api/library-index/clients/' + encodeURIComponent(key) + '/fix' + (cxfPile() ? '?pile=' + cxfPile() : '')); if (!r.ok) return;
+    var d = await r.json(); if (!d || !d.ok || _cx.detailKey !== key) return; d.near = d.near || []; d.addresses = d.addresses || [];
+    var f = { key: key, d: d, homes: d.addresses ? d.addresses.map(function (a) { return Object.assign({ on: false, name: '' }, a); }) : [], none: false, main: 0, diff: {}, orders: {}, channels: {}, people: null, err: '', busy: false, done: null };
+    var s = d.fix;
+    if (s) {
+      (s.homes || []).forEach(function (h) { var x = f.homes.filter(function (y) { return y.street.toLowerCase() === h.street.toLowerCase(); })[0]; if (x) { x.on = true; x.name = h.name || ''; } else f.homes.push(Object.assign({ on: true, typed: true, from: [] }, h)); });
+      f.none = !!s.noAddress; (s.different || []).forEach(function (id) { f.diff[id] = true; }); if (s.people) f.people = s.people.map(function (p) { return { first: p.first, last: p.last }; });
+      if ((s.homes || []).length) f.main = Math.max(0, f.homes.findIndex(function (y) { return y.street.toLowerCase() === s.homes[0].street.toLowerCase(); }));
+      var at = function (n) { var h = (s.homes || [])[n]; return h ? f.homes.findIndex(function (y) { return y.street.toLowerCase() === h.street.toLowerCase(); }) : -1; };
+      Object.keys(s.orders || {}).forEach(function (k) { f.orders[k] = at(s.orders[k]); }); Object.keys(s.channels || {}).forEach(function (k) { f.channels[k] = at(s.channels[k]); });
+    } else if (d.picked >= 0 && f.homes[d.picked]) { f.homes[d.picked].on = true; f.main = d.picked; }
+    if (d.open && !f.homes.length && !f.none) f.homes.push({ on: true, typed: true, street: '', city: '', state: '', zip: '', from: [], name: '' });
+    _cxf = f;
+  } catch (e) { /* the old button stays */ }
+}
+function cxfOn() { var a = []; if (_cxf) _cxf.homes.forEach(function (h, i) { if (h.on) a.push(i); }); return a; }
+function cxfMain(on) { return on.indexOf(_cxf.main) >= 0 ? _cxf.main : on[0]; }
+function cxfAddr(h) { return [h.street, h.city, [h.state, h.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '); }
+function cxfHomeName(i) { var h = _cxf.homes[i]; return h ? (h.name || h.street || 'New address') : ''; }
+// Where an order or channel goes: what the person picked, else the first guess, else the main home.
+function cxfAt(kind, x, on) {
+  var k = kind === 'orders' ? x.key : x.id, p = _cxf[kind][k]; if (p !== undefined && on.indexOf(p) >= 0) return { i: p, sure: true };
+  if (x.guess >= 0 && on.indexOf(x.guess) >= 0) return { i: x.guess, sure: true };
+  if (kind === 'channels') {
+    // "...-condo" is the home named Condo, else the second address; the plain channel beside it is the first. Which one is main does not matter.
+    var nm = on.filter(function (i) { var n = String(_cxf.homes[i].name || '').toLowerCase(); return n.length > 2 && x.name.toLowerCase().indexOf(n) >= 0; }); if (nm.length === 1) return { i: nm[0], sure: true };
+    if (on.length === 2 && (_cxf.d.channels || []).some(function (c) { return c.second; })) return { i: x.second ? on[1] : on[0], sure: true };
+  }
+  return { i: cxfMain(on), sure: kind === 'channels' };
+}
+function cxfSet(fn) { if (!_cxf || _cxf.busy) return; fn(_cxf); _cxf.err = ''; cxDetail(); }
+function cxfTick(i) { cxfSet(function (f) { f.homes[i].on = !f.homes[i].on; if (f.homes[i].on) f.none = false; }); }
+function cxfType() { cxfSet(function (f) { f.homes.push({ on: true, typed: true, street: '', city: '', state: '', zip: '', from: [], name: '' }); f.none = false; }); var a = document.querySelectorAll('.cxf-new input'); if (a.length) a[a.length - 4 < 0 ? 0 : a.length - 4].focus(); }
+function cxfDrop(i) { cxfSet(function (f) { f.homes[i].on = false; f.homes[i].gone = true; }); }
+function cxfNone(on) { cxfSet(function (f) { f.none = on; if (on) f.homes.forEach(function (h) { h.on = false; }); }); }
+function cxfDiff(id, on) { cxfSet(function (f) { if (on) f.diff[id] = true; else delete f.diff[id]; }); }
+function cxfVal(i, k, v) { if (_cxf) _cxf.homes[i][k] = v; }
+// The lists rename in place: a redraw here would swallow the click on Load that ends the typing.
+function cxfNames() { document.querySelectorAll('.cxf-sel option').forEach(function (o) { o.textContent = cxfHomeName(parseInt(o.value, 10)); }); }
+function cxfPut(kind, k, v) { if (_cxf) { _cxf[kind][k] = parseInt(v, 10); if (kind === 'orders') cxDetail(); } }
+function cxfPeople() { cxfSet(function (f) { f.people = (f.d.people || []).map(function (p) { return { first: p.first, last: p.last }; }); if (!f.people.length) f.people.push({ first: '', last: '' }); }); }
+function cxfPerson(i, k, v) { if (_cxf && _cxf.people[i]) _cxf.people[i][k] = v; }
+function cxfSel(kind, k, at, on) { return '<select class="fld-input cxf-sel" aria-label="Which home" onchange="cxfPut(\'' + kind + '\',\'' + cxJs(k) + '\',this.value)">' + on.map(function (i) { return '<option value="' + i + '"' + (i === at ? ' selected' : '') + '>' + esc(cxfHomeName(i)) + '</option>'; }).join('') + '</select>'; }
+function cxfHtml() {
+  var f = _cxf; if (!f) return '';
+  if (f.done) return cxfDoneHtml(f);
+  var d = f.d; if (!d.open) return d.same_as ? '<div class="cx-sub">Tied to this house by ' + esc(d.same_as.by || 'a teammate') + '. <button class="btn-ghost cx-opt" onclick="cxfUntie()">Not the same client</button></div>' : '';
+  var on = cxfOn(), many = on.length > 1, main = cxfMain(on), h = '<div class="cxf">', inp = function (i, k, ph, w) { return '<input class="fld-input" style="flex:' + w + ';" placeholder="' + ph + '" aria-label="' + ph + '" value="' + esc(f.homes[i][k] || '') + '" oninput="cxfVal(' + i + ',\'' + k + '\',this.value)">'; };
+  var say = { addresses: 'Which address is right?', street: 'Is this the same house?', duplicate: 'Is this client already in RestWerks?', noaddress: 'What is the address?' }[d.code] || 'Check and load';
+  h += '<div class="cxf-t">' + say + (d.left > 1 ? '<span class="cx-sub">' + cxN(d.left) + ' left in this pile</span>' : '') + '</div>';
+  (d.near || []).forEach(function (n) {
+    var no = !!f.diff[n.id], w = n.by === 'street' ? 'house' : 'client';
+    h += '<div class="cxf-near"><div><b>' + esc(n.name) + '</b>' + (n.project ? ' <span class="cx-sub">' + esc(n.project) + '</span>' : '') + '<div class="cx-sub">' + esc(n.address || 'No address on file') + ' · in RestWerks, same ' + (n.by === 'street' ? 'street address' : 'name') + '</div></div><div class="cx-btns" style="margin:0;">' +
+      '<button class="btn-ghost cx-opt" onclick="cxfSame(' + Number(n.id) + ')">Same ' + w + '</button><button class="btn-ghost cx-opt' + (no ? ' cxf-on' : '') + '" aria-pressed="' + no + '" onclick="cxfDiff(' + Number(n.id) + ',' + !no + ')">Different ' + w + '</button></div></div>';
+  });
+  h += '<div class="cx-sub">' + (d.addresses.length > 1 ? 'Tick the right one. Tick more than one only if they have more than one home: each becomes its own household.' : d.addresses.length ? 'The address on file.' : 'No address on file. Type it here, or load without one.') + '</div>';
+  f.homes.forEach(function (a, i) {
+    if (a.gone) return;
+    if (a.typed) { h += '<div class="cxf-a cxf-new">' + inp(i, 'street', 'Street address', '2 1 13rem') + inp(i, 'city', 'City', '1 1 8rem') + inp(i, 'state', 'State', '0 1 4.5rem') + inp(i, 'zip', 'ZIP', '0 1 5.5rem') + (d.addresses.length || f.homes.length > 1 ? '<button class="btn-ghost" aria-label="Take this address off" onclick="cxfDrop(' + i + ')">Remove</button>' : '') + '</div>'; return; }
+    var os = (d.orders || []).filter(function (o) { return o.guess === i; }), last = os.map(function (o) { return o.date || ''; }).sort().pop();
+    h += '<label class="cxf-a' + (a.on ? ' on' : '') + '"><input type="checkbox"' + (a.on ? ' checked' : '') + ' onchange="cxfTick(' + i + ')"><span><b>' + esc(cxfAddr(a)) + '</b><span class="cx-sub">' + esc('From ' + (a.from || []).map(function (x) { return x === 'orders' ? 'sales orders' : x; }).join(' and ') + (os.length ? ' · ' + os.length + ' sales order' + (os.length === 1 ? '' : 's') + (last ? ', last ' + cxDay(last) : '') : '')) + '</span></span></label>';
+  });
+  h += '<div class="cx-btns" style="margin:0;"><button class="btn-ghost cx-opt" onclick="cxfType()">Type ' + (d.addresses.length ? 'a different' : 'another') + ' address</button>' + '<button class="btn-ghost cx-opt' + (f.none ? ' cxf-on' : '') + '" aria-pressed="' + f.none + '" onclick="cxfNone(' + !f.none + ')">Load without an address</button></div>';
+  if (many) {
+    h += '<div class="cxf-t">' + on.length + ' homes</div><div class="cx-sub">Their phones and emails go on the main home. A cell number can only be on one household.</div>';
+    on.forEach(function (i) { h += '<div class="cxf-h"><label><input type="radio" name="cxf-main"' + (i === main ? ' checked' : '') + ' onchange="cxfSet(function(f){f.main=' + i + ';})"> Main home</label><span class="cxf-s">' + esc(f.homes[i].street || 'New address') + '</span><input class="fld-input" placeholder="Name it, like Condo or Cabin" aria-label="Home name" value="' + esc(f.homes[i].name || '') + '" oninput="cxfVal(' + i + ',\'name\',this.value);cxfNames()"></div>'; });
+    if ((d.channels || []).length) h += '<div class="cxf-l">Slack channels</div>' + d.channels.map(function (x) { return '<div class="cxf-r"><span>#' + esc(x.name) + '</span>' + cxfSel('channels', x.id, cxfAt('channels', x, on).i, on) + '</div>'; }).join('');
+    if ((d.orders || []).length) h += '<div class="cxf-l">Sales orders</div>' + d.orders.map(function (o) { var a = cxfAt('orders', o, on); return '<div class="cxf-r"><span>' + esc([o.so, o.name || 'Sales order'].filter(Boolean).join(' · ')) + '<span class="cx-sub">' + esc([cxDay(o.date), o.street].filter(Boolean).join(' · ')) + (a.sure ? '' : ' <span class="cxf-q">Not sure which home, please check</span>') + '</span></span>' + cxfSel('orders', o.key, a.i, on) + '</div>'; }).join('');
+  }
+  h += '<div class="cxf-l">' + (f.people ? 'People' : 'Files as') + '</div>';
+  if (f.people) h += f.people.map(function (p, i) { return '<div class="cxf-a cxf-new"><input class="fld-input" placeholder="First name" aria-label="First name" value="' + esc(p.first) + '" oninput="cxfPerson(' + i + ',\'first\',this.value)"><input class="fld-input" placeholder="Last name" aria-label="Last name" value="' + esc(p.last) + '" oninput="cxfPerson(' + i + ',\'last\',this.value)"></div>'; }).join('') + (f.people.length < 6 ? '<div><button class="btn-ghost cx-opt" onclick="cxfSet(function(f){f.people.push({first:\'\',last:f.people[0]?f.people[0].last:\'\'});})">Add a person</button></div>' : '');
+  else h += '<div class="cxf-r"><span>' + esc((d.people || []).map(function (p) { return p.first + ' ' + p.last; }).join(', ') || (d.place_name || '') + ', nobody on it yet') + '</span><button class="btn-ghost cx-opt" onclick="cxfPeople()">Fix the name</button></div>';
+  if ((d.leads || []).length) h += '<div class="cx-sub">Phones and emails, not confirmed until your team confirms them: ' + esc(d.leads.map(function (l) { return l.kind === 'phone' ? l.label + ' ' + cxPhone(l.value) : l.value; }).join(', ')) + '</div>';
+  return h + '<div class="cx-btns"><button class="btn-primary" id="cxf-go" onclick="cxfGo()"' + (f.busy ? ' disabled' : '') + '>' + (f.busy ? 'Loading...' : many ? 'Load as ' + on.length + ' households' : 'Load this client') + '</button>' +
+    (d.next ? '<button class="btn-ghost cx-opt" onclick="cxOpen(\'' + cxJs(d.next.key) + '\')">Skip</button>' : '') + '<button class="btn-ghost cx-opt" onclick="cxDecide(\'' + cxJs(f.key) + '\',\'no\')">Not a client</button></div><div class="cx-msg cx-bad" role="alert">' + esc(f.err) + '</div></div>';
+}
+function cxfDoneHtml(f) {
+  var j = f.done, h = '<div class="cxf"><div class="cxf-t">' + (j.household ? 'Tied to ' + esc(j.household.name) : j.loaded.length > 1 ? 'Loaded as ' + j.loaded.length + ' households' : 'Loaded') + '</div>';
+  h += (j.household ? [{ household_id: j.household.id, name: j.household.name }] : j.loaded).map(function (x) { return '<div class="cxf-r"><span>' + esc(x.name) + (x.street ? '<span class="cx-sub">' + esc(x.street) + '</span>' : '') + '</span><button class="btn-ghost cx-opt" onclick="navToHousehold(' + Number(x.household_id) + ')">Open household</button></div>'; }).join('');
+  h += '<div class="cx-btns">' + (j.next ? '<button class="btn-primary" id="cxf-next" onclick="cxOpen(\'' + cxJs(j.next.key) + '\')">Next client: ' + esc(j.next.name) + '</button>' : '<button class="btn-primary" onclick="cxBack()">Back to the list</button>') +
+    '<button class="btn-ghost cx-opt" onclick="cxfUndo()">Undo</button></div>' + (j.next ? '<div class="cx-sub">' + cxN(j.left) + ' left in this pile</div>' : '<div class="cx-sub">That was the last one in this pile.</div>') + '<div class="cx-msg cx-bad" role="alert">' + esc(f.err) + '</div></div>';
+  return h;
+}
+// The portal found a house the page had not shown (a typed address, or a second one behind the first): it joins the list to answer.
+function cxfNear(f, list) { (list || []).forEach(function (n) { if (!f.d.near.some(function (x) { return x.id === n.id; })) f.d.near.push({ id: n.id, name: n.name, address: n.street || '', by: n.by, project: '' }); }); }
+async function cxfPost(url, body) {
+  var f = _cxf; if (!f || f.busy) return null; f.busy = true; f.err = ''; cxDetail(); var j = null;
+  try { var r = await rwFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); j = await r.json(); if (!r.ok) { f.err = j.error || 'That did not work.'; cxfNear(f, j.near); j = null; } }
+  catch (e) { f.err = 'Connection error.'; j = null; }
+  f.busy = false; if (_cxf === f && !j) cxDetail(); return _cxf === f ? j : null;
+}
+function cxfUrl(what) { return '/api/library-index/clients/' + encodeURIComponent(_cxf.key) + '/' + what; }
+async function cxfDone(j) {
+  if (!j) return; _cxf.done = j; var hid = j.household ? j.household.id : j.loaded[0].household_id;
+  if (_cx.client) _cx.client.household_id = hid; cxDetail(); cxBadge();
+  try { var r = await rwFetch('/api/library-index'); var d = await r.json(); if (r.ok && _cx.data) _cx.data = d; } catch (e) {}
+}
+async function cxfGo() {
+  var f = _cxf; if (!f || f.busy) return; var on = cxfOn(), fail = function (t) { f.err = t; cxDetail(); };
+  var open = (f.d.near || []).filter(function (n) { return !f.diff[n.id]; })[0];
+  if (open) return fail('Say whether ' + open.name + ' is the same ' + (open.by === 'street' ? 'house' : 'client') + ' first.');
+  on = on.filter(function (i) { var h = f.homes[i]; return !h.typed || String(h.street || '').trim() || String(h.city || '').trim(); });
+  if (!on.length && !f.none) return fail(f.d.addresses.length ? 'Tick the right address first.' : 'Type the address, or choose to load without one.');
+  if (on.some(function (i) { return !String(f.homes[i].street || '').trim(); })) return fail('The address needs a street.');
+  var main = cxfMain(on), ord = on.length ? [main].concat(on.filter(function (i) { return i !== main; })) : [], orders = {}, channels = {};
+  if (ord.length > 1) { (f.d.orders || []).forEach(function (o) { orders[o.key] = ord.indexOf(cxfAt('orders', o, on).i); }); (f.d.channels || []).forEach(function (c) { channels[c.id] = ord.indexOf(cxfAt('channels', c, on).i); }); }
+  await cxfDone(await cxfPost(cxfUrl('fix'), { homes: ord.map(function (i) { var h = f.homes[i]; return { street: h.street, city: h.city, state: h.state, zip: h.zip, name: ord.length > 1 ? h.name : '' }; }), no_address: f.none, people: f.people, different: Object.keys(f.diff).map(Number), orders: orders, channels: channels, pile: cxfPile() || f.d.code, name: _cx.client ? _cx.client.name : '' }));
+}
+async function cxfSame(id) { await cxfDone(await cxfPost(cxfUrl('same'), { household_id: id, pile: cxfPile() || _cxf.d.code })); }
+async function cxfUntie() { var k = _cxf.key; if (await cxfPost(cxfUrl('untie'))) cxOpen(k); }
+async function cxfUndo() {
+  var f = _cxf, k = f.key, j = f.done;
+  if (j.household) { if (await cxfPost(cxfUrl('untie'))) cxOpen(k); return; }
+  var r = await cxfPost('/api/library-index/loads/' + Number(j.batch_id) + '/undo'); if (!r) return;
+  if (r.kept) { f.err = r.kept + ' household' + (r.kept === 1 ? ' has' : 's have') + ' been used since, so ' + (r.kept === 1 ? 'it was' : 'they were') + ' kept.'; cxDetail(); return; }
+  cxOpen(k);
 }
 // ── v1.100.0 LOAD (portal 1.97.0). What would load is shown first; nothing is written until the button. ──
 var _cxl = { plans: [], off: {}, counts: null, check: [], skipped: [], one: null, busy: false, done: null, loads: [], show: null };
@@ -11648,7 +11785,7 @@ function cxLoadPick(i, on) { var p = _cxl.plans[i]; if (!p) return; if (on) dele
 function cxLoadPicked() { return _cxl.plans.filter(function (p) { return !p.skip && !_cxl.off[p.key]; }).map(function (p) { return p.key; }); }
 function cxLoadBtn() { var b = document.getElementById('cx-load-go'), n = cxLoadPicked().length; if (b) { b.textContent = _cxl.busy ? 'Loading...' : 'Load ' + n + ' client' + (n === 1 ? '' : 's'); b.disabled = !n || _cxl.busy || !!_cxl.all; } var q = document.getElementById('cx-load-all'); if (q) q.disabled = _cxl.busy || !!_cxl.all; }
 function cxLoadRender() {
-  var c = _cxl.counts, h = '<button class="btn-ghost" onclick="cxBack()">← Back to Client Index</button><div class="cx-card"><div class="cx-ttl">Load clients into RestWerks</div>' +
+  var c = _cxl.counts, h = '<button class="btn-ghost" onclick="cxBack()">← Back to Company Index</button><div class="cx-card"><div class="cx-ttl">Load clients into RestWerks</div>' +
     '<div class="cx-sub">Each one becomes a household with its people, address and sales orders. Nothing is texted or emailed to anyone. Phones and emails from iPoint go on the house as not confirmed until your team confirms them.</div>' +
     (c ? '<div class="cx-sub">' + c.ready + ' ready · ' + c.check + ' need a look · ' + c.skipped + ' cannot load yet</div>' : '') + '</div>';
   if (_cxl.done) h += '<div class="cx-confirm"><div><b>Loaded ' + _cxl.done.loaded.length + '.</b> ' + (_cxl.done.loaded.length > 50 ? 'They are in Households.' : _cxl.done.loaded.map(function (x) { return '<a href="#" onclick="navToHousehold(' + parseInt(x.household_id, 10) + ');return false;">' + esc(x.name) + '</a>'; }).join(' · ')) + '</div>' +
@@ -11723,7 +11860,7 @@ function cxRerender() { if (_cx.view === 'review') cxCard(); else cxDetail(); }
 async function cxSendOpen(key) {
   _cx.sendOpen = key; cxRerender();
   var t = await cxTeam(), sel = document.getElementById('cx-send-to'); if (!sel) return;
-  sel.innerHTML = t.length ? '<option value="">Send to...</option>' + t.map(function (u) { return '<option value="' + parseInt(u.id, 10) + '">' + esc(u.name) + '</option>'; }).join('') : '<option value="">No teammate can open the Client Index yet</option>';
+  sel.innerHTML = t.length ? '<option value="">Send to...</option>' + t.map(function (u) { return '<option value="' + parseInt(u.id, 10) + '">' + esc(u.name) + '</option>'; }).join('') : '<option value="">No teammate can open the Company Index yet</option>';
 }
 async function cxSend(key) {
   var to = (document.getElementById('cx-send-to') || {}).value, note = (document.getElementById('cx-send-note') || {}).value || '';
@@ -11797,7 +11934,7 @@ function cxEvidence(c) {
 }
 function cxCard() {
   var body = document.getElementById('cx-body'), n = _cx.cards.length;
-  var h = '<div class="cx-rev"><div class="cx-rev-top"><button class="btn-ghost" onclick="_cx.view=\'list\';loadClientIndex();">← Client Index</button><span class="cx-sub">' + Math.min(_cx.ci + 1, n) + ' of ' + n + '</span></div>' +
+  var h = '<div class="cx-rev"><div class="cx-rev-top"><button class="btn-ghost" onclick="_cx.view=\'list\';loadClientIndex();">← Company Index</button><span class="cx-sub">' + Math.min(_cx.ci + 1, n) + ' of ' + n + '</span></div>' +
     '<div class="cx-bar"><div style="width:' + (n ? Math.round(Math.min(_cx.ci, n) / n * 100) : 100) + '%;"></div></div>';
   if (_cx.ci >= n) { body.innerHTML = h + '<div class="cx-card"><div class="cx-ttl">All caught up</div><div class="cx-sub">' + (n ? 'Every client waiting on a person has an answer or was left for later.' : 'Nobody is waiting on a review.') + '</div></div></div>'; return; }
   var c = _cx.cards[_cx.ci], k = cxJs(c.client_key);
