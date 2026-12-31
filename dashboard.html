@@ -1,4 +1,6 @@
-<!-- dashboard.html (Dashboard v1.106.0, 2026-12-31 CT) FIX A CLIENT IN THE COMPANY INDEX (Andy, Dec 31; pairs with portal 1.103.0, DEPLOY
+<!-- dashboard.html (Dashboard v1.106.1, 2026-12-31 CT) OLD HOME (Andy, Dec 31; pairs with portal 1.103.1, DEPLOY PORTAL FIRST): when a client is
+fixed, a sales order or Slack channel can be placed at a home they left; an order whose street is none of theirs starts there.
+Prior: (Dashboard v1.106.0, 2026-12-31 CT) FIX A CLIENT IN THE COMPANY INDEX (Andy, Dec 31; pairs with portal 1.103.0, DEPLOY
 PORTAL FIRST): a client that did not load is fixed on its own page: pick or type the address, tick several homes, say same or different
 house, fix the name, then Next client. DEPLOY SIGNAL: the person menu reads v1.106.0.
 Prior: (Dashboard v1.105.1, 2026-12-31 CT) TEAMMATE NAMES ARE GRAY (Andy, Dec 31): in a thread the bubble already carries the
@@ -2105,7 +2107,7 @@ body { -webkit-font-smoothing:auto; }
         <div class="user-menu-item nav-mode" onclick="toggleMode()" id="um-mode">Switch to light</div>
         <div class="user-menu-item nav-reset" onclick="rwResetMenu(event)">Reset menu order</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.106.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.106.1</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -11644,7 +11646,7 @@ async function cxfLoad(key) {
       (s.homes || []).forEach(function (h) { var x = f.homes.filter(function (y) { return y.street.toLowerCase() === h.street.toLowerCase(); })[0]; if (x) { x.on = true; x.name = h.name || ''; } else f.homes.push(Object.assign({ on: true, typed: true, from: [] }, h)); });
       f.none = !!s.noAddress; (s.different || []).forEach(function (id) { f.diff[id] = true; }); if (s.people) f.people = s.people.map(function (p) { return { first: p.first, last: p.last }; });
       if ((s.homes || []).length) f.main = Math.max(0, f.homes.findIndex(function (y) { return y.street.toLowerCase() === s.homes[0].street.toLowerCase(); }));
-      var at = function (n) { var h = (s.homes || [])[n]; return h ? f.homes.findIndex(function (y) { return y.street.toLowerCase() === h.street.toLowerCase(); }) : -1; };
+      var at = function (n) { if (n === -1) return -1; var h = (s.homes || [])[n]; return h ? f.homes.findIndex(function (y) { return y.street.toLowerCase() === h.street.toLowerCase(); }) : -2; };
       Object.keys(s.orders || {}).forEach(function (k) { f.orders[k] = at(s.orders[k]); }); Object.keys(s.channels || {}).forEach(function (k) { f.channels[k] = at(s.channels[k]); });
     } else if (d.picked >= 0 && f.homes[d.picked]) { f.homes[d.picked].on = true; f.main = d.picked; }
     if (d.open && !f.homes.length && !f.none) f.homes.push({ on: true, typed: true, street: '', city: '', state: '', zip: '', from: [], name: '' });
@@ -11654,17 +11656,23 @@ async function cxfLoad(key) {
 function cxfOn() { var a = []; if (_cxf) _cxf.homes.forEach(function (h, i) { if (h.on) a.push(i); }); return a; }
 function cxfMain(on) { return on.indexOf(_cxf.main) >= 0 ? _cxf.main : on[0]; }
 function cxfAddr(h) { return [h.street, h.city, [h.state, h.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '); }
-function cxfHomeName(i) { var h = _cxf.homes[i]; return h ? (h.name || h.street || 'New address') : ''; }
+function cxfHomeName(i) { if (i === -1) return 'Old home'; var h = _cxf.homes[i]; return h ? (h.name || h.street || 'New address') : ''; }
 // Where an order or channel goes: what the person picked, else the first guess, else the main home.
 function cxfAt(kind, x, on) {
-  var k = kind === 'orders' ? x.key : x.id, p = _cxf[kind][k]; if (p !== undefined && on.indexOf(p) >= 0) return { i: p, sure: true };
+  var k = kind === 'orders' ? x.key : x.id, p = _cxf[kind][k]; if (p === -1 || (p !== undefined && on.indexOf(p) >= 0)) return { i: p, sure: true };
   if (x.guess >= 0 && on.indexOf(x.guess) >= 0) return { i: x.guess, sure: true };
+  // v1.106.1 (Andy, Dec 31: "This is an old address"): an order at a street that is none of the ticked homes starts on Old home (-1).
+  if (kind === 'orders' && x.street) {
+    var st = function (v) { return String(v || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).slice(0, 2).join(' '); }, ty = on.filter(function (i) { return _cxf.homes[i].typed && st(_cxf.homes[i].street) === st(x.street); });
+    return { i: ty.length ? ty[0] : -1, sure: true };
+  }
+  if (kind === 'orders' && x.guess >= 0) return { i: -1, sure: true };
   if (kind === 'channels') {
     // "...-condo" is the home named Condo, else the second address; the plain channel beside it is the first. Which one is main does not matter.
     var nm = on.filter(function (i) { var n = String(_cxf.homes[i].name || '').toLowerCase(); return n.length > 2 && x.name.toLowerCase().indexOf(n) >= 0; }); if (nm.length === 1) return { i: nm[0], sure: true };
     if (on.length === 2 && (_cxf.d.channels || []).some(function (c) { return c.second; })) return { i: x.second ? on[1] : on[0], sure: true };
   }
-  return { i: cxfMain(on), sure: kind === 'channels' };
+  return { i: cxfMain(on), sure: kind === 'channels' || on.length < 2 };
 }
 function cxfSet(fn) { if (!_cxf || _cxf.busy) return; fn(_cxf); _cxf.err = ''; cxDetail(); }
 function cxfTick(i) { cxfSet(function (f) { f.homes[i].on = !f.homes[i].on; if (f.homes[i].on) f.none = false; }); }
@@ -11678,7 +11686,7 @@ function cxfNames() { document.querySelectorAll('.cxf-sel option').forEach(funct
 function cxfPut(kind, k, v) { if (_cxf) { _cxf[kind][k] = parseInt(v, 10); if (kind === 'orders') cxDetail(); } }
 function cxfPeople() { cxfSet(function (f) { f.people = (f.d.people || []).map(function (p) { return { first: p.first, last: p.last }; }); if (!f.people.length) f.people.push({ first: '', last: '' }); }); }
 function cxfPerson(i, k, v) { if (_cxf && _cxf.people[i]) _cxf.people[i][k] = v; }
-function cxfSel(kind, k, at, on) { return '<select class="fld-input cxf-sel" aria-label="Which home" onchange="cxfPut(\'' + kind + '\',\'' + cxJs(k) + '\',this.value)">' + on.map(function (i) { return '<option value="' + i + '"' + (i === at ? ' selected' : '') + '>' + esc(cxfHomeName(i)) + '</option>'; }).join('') + '</select>'; }
+function cxfSel(kind, k, at, on) { return '<select class="fld-input cxf-sel" aria-label="Which home" onchange="cxfPut(\'' + kind + '\',\'' + cxJs(k) + '\',this.value)">' + on.map(function (i) { return '<option value="' + i + '"' + (i === at ? ' selected' : '') + '>' + esc(cxfHomeName(i)) + '</option>'; }).join('') + '<option value="-1"' + (at === -1 ? ' selected' : '') + '>Old home</option></select>'; }
 function cxfHtml() {
   var f = _cxf; if (!f) return '';
   if (f.done) return cxfDoneHtml(f);
@@ -11702,9 +11710,10 @@ function cxfHtml() {
   if (many) {
     h += '<div class="cxf-t">' + on.length + ' homes</div><div class="cx-sub">Their phones and emails go on the main home. A cell number can only be on one household.</div>';
     on.forEach(function (i) { h += '<div class="cxf-h"><label><input type="radio" name="cxf-main"' + (i === main ? ' checked' : '') + ' onchange="cxfSet(function(f){f.main=' + i + ';})"> Main home</label><span class="cxf-s">' + esc(f.homes[i].street || 'New address') + '</span><input class="fld-input" placeholder="Name it, like Condo or Cabin" aria-label="Home name" value="' + esc(f.homes[i].name || '') + '" oninput="cxfVal(' + i + ',\'name\',this.value);cxfNames()"></div>'; });
-    if ((d.channels || []).length) h += '<div class="cxf-l">Slack channels</div>' + d.channels.map(function (x) { return '<div class="cxf-r"><span>#' + esc(x.name) + '</span>' + cxfSel('channels', x.id, cxfAt('channels', x, on).i, on) + '</div>'; }).join('');
-    if ((d.orders || []).length) h += '<div class="cxf-l">Sales orders</div>' + d.orders.map(function (o) { var a = cxfAt('orders', o, on); return '<div class="cxf-r"><span>' + esc([o.so, o.name || 'Sales order'].filter(Boolean).join(' · ')) + '<span class="cx-sub">' + esc([cxDay(o.date), o.street].filter(Boolean).join(' · ')) + (a.sure ? '' : ' <span class="cxf-q">Not sure which home, please check</span>') + '</span></span>' + cxfSel('orders', o.key, a.i, on) + '</div>'; }).join('');
   }
+  var olds = on.length ? (d.orders || []).filter(function (o) { return cxfAt('orders', o, on).i === -1 || f.orders[o.key] !== undefined; }).length : 0;
+  if (on.length && (d.channels || []).length > (many ? 0 : 1)) h += '<div class="cxf-l">Slack channels</div>' + d.channels.map(function (x) { return '<div class="cxf-r"><span>#' + esc(x.name) + '</span>' + cxfSel('channels', x.id, cxfAt('channels', x, on).i, on) + '</div>'; }).join('');
+  if (many ? (d.orders || []).length : olds) h += '<div class="cxf-l">Sales orders</div><div class="cx-sub">Old home is a house they left. Its orders stay in History, marked, and none of its gear is used.</div>' + d.orders.map(function (o) { var a = cxfAt('orders', o, on); return '<div class="cxf-r"><span>' + esc([o.so, o.name || 'Sales order'].filter(Boolean).join(' · ')) + '<span class="cx-sub">' + esc([cxDay(o.date), o.street].filter(Boolean).join(' · ')) + (a.sure ? '' : ' <span class="cxf-q">Not sure which home, please check</span>') + '</span></span>' + cxfSel('orders', o.key, a.i, on) + '</div>'; }).join('');
   h += '<div class="cxf-l">' + (f.people ? 'People' : 'Files as') + '</div>';
   if (f.people) h += f.people.map(function (p, i) { return '<div class="cxf-a cxf-new"><input class="fld-input" placeholder="First name" aria-label="First name" value="' + esc(p.first) + '" oninput="cxfPerson(' + i + ',\'first\',this.value)"><input class="fld-input" placeholder="Last name" aria-label="Last name" value="' + esc(p.last) + '" oninput="cxfPerson(' + i + ',\'last\',this.value)"></div>'; }).join('') + (f.people.length < 6 ? '<div><button class="btn-ghost cx-opt" onclick="cxfSet(function(f){f.people.push({first:\'\',last:f.people[0]?f.people[0].last:\'\'});})">Add a person</button></div>' : '');
   else h += '<div class="cxf-r"><span>' + esc((d.people || []).map(function (p) { return p.first + ' ' + p.last; }).join(', ') || (d.place_name || '') + ', nobody on it yet') + '</span><button class="btn-ghost cx-opt" onclick="cxfPeople()">Fix the name</button></div>';
@@ -11741,7 +11750,8 @@ async function cxfGo() {
   if (!on.length && !f.none) return fail(f.d.addresses.length ? 'Tick the right address first.' : 'Type the address, or choose to load without one.');
   if (on.some(function (i) { return !String(f.homes[i].street || '').trim(); })) return fail('The address needs a street.');
   var main = cxfMain(on), ord = on.length ? [main].concat(on.filter(function (i) { return i !== main; })) : [], orders = {}, channels = {};
-  if (ord.length > 1) { (f.d.orders || []).forEach(function (o) { orders[o.key] = ord.indexOf(cxfAt('orders', o, on).i); }); (f.d.channels || []).forEach(function (c) { channels[c.id] = ord.indexOf(cxfAt('channels', c, on).i); }); }
+  var put = function (i) { return i === -1 ? -1 : ord.indexOf(i); };
+  if (ord.length) { (f.d.orders || []).forEach(function (o) { orders[o.key] = put(cxfAt('orders', o, on).i); }); (f.d.channels || []).forEach(function (c) { channels[c.id] = put(cxfAt('channels', c, on).i); }); }
   await cxfDone(await cxfPost(cxfUrl('fix'), { homes: ord.map(function (i) { var h = f.homes[i]; return { street: h.street, city: h.city, state: h.state, zip: h.zip, name: ord.length > 1 ? h.name : '' }; }), no_address: f.none, people: f.people, different: Object.keys(f.diff).map(Number), orders: orders, channels: channels, pile: cxfPile() || f.d.code, name: _cx.client ? _cx.client.name : '' }));
 }
 async function cxfSame(id) { await cxfDone(await cxfPost(cxfUrl('same'), { household_id: id, pile: cxfPile() || _cxf.d.code })); }
