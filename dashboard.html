@@ -1,4 +1,6 @@
-<!-- dashboard.html (Dashboard v1.105.0, 2026-12-29 CT) THE REDESIGN, SHIP 1 (Andy, Dec 29; pairs with portal 1.102.0, DEPLOY PORTAL
+<!-- dashboard.html (Dashboard v1.105.1, 2026-12-31 CT) TEAMMATE NAMES ARE GRAY (Andy, Dec 31): in a thread the bubble already carries the
+person's own color, so the name above it is the same soft gray as the client's. Andi stays green. DEPLOY SIGNAL: the person menu reads v1.105.1.
+Prior: (Dashboard v1.105.0, 2026-12-29 CT) THE REDESIGN, SHIP 1 (Andy, Dec 29; pairs with portal 1.102.0, DEPLOY PORTAL
 FIRST): a new look on every section; an icon bar each person can reorder by dragging (saved on their login); Conversations keeps its
 list on screen, with columns that resize, date lines only when the day changes, the client on the left, and the ticket the
 conversation opened at the top of the panel; My Andi in the same shape; Client Index moves into Settings as Company Index; dark is
@@ -1784,7 +1786,7 @@ body { -webkit-font-smoothing:auto; }
 .sms-time { align-self:flex-end;padding:0 0.2rem; } .sms-time.right { align-self:flex-start;text-align:left; }
 .sms-photos { align-self:flex-end;justify-content:flex-end; } .sms-photos.right { align-self:flex-start;justify-content:flex-start; }
 .sms-who { font-size:0.8125rem;font-weight:500;color:var(--ink-soft);align-self:flex-start;margin:0.35rem 0 -0.2rem; }
-.sms-who.a { align-self:flex-end;color:var(--green); } .sms-who.h { align-self:flex-end;color:var(--blue); }
+.sms-who.a { align-self:flex-end;color:var(--green); } .sms-who.h { align-self:flex-end; }
 .day-line { text-align:center;font-size:0.8125rem;color:var(--ink-soft);padding:0.7rem 0 0.1rem; }
 .sms-system, .sms-removal { font-size:0.8125rem; }
 .conv-group { font-size:0.8125rem;font-weight:500;color:var(--ink-soft);padding:0.85rem 0.5rem 0.3rem; }
@@ -1792,7 +1794,7 @@ body { -webkit-font-smoothing:auto; }
 .ma-row.me .ma-b { background:var(--blue-bg);color:var(--ink);border-radius:8px; }
 .ma-row.andi .ma-b { background:var(--b-andi);color:var(--b-andi-ink);border:0;border-radius:8px; }
 .ma-b { font-size:0.9375rem; }
-.ma-row .sms-who { margin:0.35rem 0 0.25rem; } .ma-row.andi .sms-who { align-self:flex-start;color:var(--green); } .ma-row.me .sms-who { align-self:flex-end;color:var(--blue); }
+.ma-row .sms-who { margin:0.35rem 0 0.25rem; } .ma-row.andi .sms-who { align-self:flex-start;color:var(--green); } .ma-row.me .sms-who { align-self:flex-end; }
 .lr-row { padding:1rem 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:0.25rem; }
 .lr-top { display:flex;align-items:baseline;justify-content:space-between;gap:1rem; }
 .lr-t { font-size:1rem;font-weight:600;color:var(--ink); } .lr-s { font-size:0.8125rem;font-weight:500;color:var(--amber);white-space:nowrap; } .lr-s.no { color:var(--ink-soft); }
@@ -2092,7 +2094,7 @@ body { -webkit-font-smoothing:auto; }
         <div class="user-menu-item nav-mode" onclick="toggleMode()" id="um-mode">Switch to light</div>
         <div class="user-menu-item nav-reset" onclick="rwResetMenu(event)">Reset menu order</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.105.0</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.105.1</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
