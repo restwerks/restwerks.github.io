@@ -1,4 +1,5 @@
-<!-- dashboard.html (Dashboard v1.107.1, 2026-12-31 CT) TWO LINE PREVIEWS AND A THIN LINE BETWEEN ROWS in every list (Andy, Dec 31).
+<!-- dashboard.html (Dashboard v1.108.0, 2026-12-31 CT) THE INDEX WORKS LIKE CONVERSATIONS: its own list, Sources inside it, the dry run on the household (Andy, Dec 31).
+Prior: (Dashboard v1.107.1, 2026-12-31 CT) TWO LINE PREVIEWS AND A THIN LINE BETWEEN ROWS in every list (Andy, Dec 31).
 Prior: (Dashboard v1.107.0, 2026-12-31 CT) LANDLINES AND TICKET CHANNELS (Andy, Dec 31; pairs with portal 1.104.0, DEPLOY PORTAL
 FIRST): a phone can be marked a landline, call only; a fixed client's ticket channel is set as it loads; a second home says where the
 phone is; the History rows and menus match the theme. DEPLOY SIGNAL: the person menu reads v1.107.0.
@@ -1992,6 +1993,41 @@ body.dark select { color-scheme:dark; }
   .conv-card::after { content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;background:var(--border);pointer-events:none; }
   .conv-card:last-child::after, .conv-card:has(+ .conv-group)::after, .conv-card:has(+ .group-head)::after, .conv-card:has(+ .hh-section-head)::after, .conv-card.sel::after, .conv-card:has(+ .conv-card.sel)::after, .conv-card:hover::after { background:transparent; }
 }
+/* v1.108.0: the Company Index in two parts, its own list and the one you picked (computers only) */
+#ix-side { display:none; }
+@media (min-width:769px) {
+  .set-side .hd-tab[data-settab="sources"] { display:none; }
+  #settings-body:has(#settab-index.active) .set-side > :not(#ix-side), #settings-body:has(#settab-index.active) .set-main > :is(.set-head,.id-strip) { display:none; }
+  #settings-body:has(#settab-index.active) #ix-side { display:flex;flex-direction:column;flex:1;min-height:0; }
+  #ix-side .lv-title { position:relative;gap:0.6rem; } .ix-back { background:none;border:0;padding:4px 0;font:inherit;font-size:0.8125rem;font-weight:500;color:var(--ink-soft);cursor:pointer;white-space:nowrap; } .ix-back:hover, .ix-dots:hover { color:var(--ink); }
+  .ix-dots { background:none;border:0;border-radius:5px;padding:2px 6px;font:inherit;font-size:1.1rem;line-height:1;color:var(--ink-soft);cursor:pointer; }
+  .ix-menu { position:absolute;right:10px;top:46px;z-index:20;background:var(--canvas);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,0.35);min-width:12rem; } .ix-menu button { display:block;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:8px 10px;font:inherit;font-size:0.875rem;font-weight:400;color:var(--ink);cursor:pointer; } .ix-menu button:hover { background:var(--border); }
+  .ix-tools { flex:none;padding:12px 12px 6px; } .ix-tools .seg-group { display:flex;width:100%; } .ix-tools .seg { flex:1; }
+  .ix-find { display:flex;flex-wrap:wrap;gap:8px;margin-top:10px; } .ix-find .fld-input { min-width:0;margin:0;font-size:0.875rem;padding:0.45rem 0.6rem; } .ix-find input { flex:1 1 6.5rem; } .ix-find select { flex:1 1 9rem; }
+  .ix-rows { flex:1;min-height:0;overflow-y:auto;padding:0 8px 12px; } .ix-rows .conv-card { margin:0;cursor:pointer; } .ix-rows .hh-empty { padding:1.2rem 0.6rem; }
+  .ix-rows .group-head { background:none;border:0;color:var(--ink-soft);font-size:0.8125rem;font-weight:500;padding:0.85rem 0.5rem 0.3rem;display:flex;align-items:center;gap:0.5rem; } .ix-n { font-weight:400; } .ix-all { margin-left:auto;padding:0;font-size:0.8125rem;color:var(--ink); }
+  .ix-rows .conv-card.sel { background:var(--border); } .ix-st { flex:none;font-size:0.8125rem;color:var(--ink-soft);white-space:nowrap; } .ix-st.g { color:var(--green); } .ix-st.w { color:var(--amber); } .ix-more { text-align:center;padding:0.8rem; }
+  .ix-foot { flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:48px;box-sizing:border-box;padding:7px 16px;border-top:1px solid var(--border);font-size:0.8125rem;color:var(--ink-soft); } .ix-foot b { color:var(--ink);font-weight:600; }
+  .ix-head { min-height:60px;box-sizing:border-box;display:flex;align-items:center;gap:0.8rem;padding:8px 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--canvas);z-index:6; } .ix-h { font-size:1.125rem;font-weight:600;overflow-wrap:anywhere; } .ix-hs { font-size:0.8125rem;color:var(--ink-soft); } .ix-ha { margin-left:auto;display:flex;gap:8px;flex:none; }
+  #settings-body #ix-head ~ #cx-body { padding:1.2rem 1.5rem 2rem !important;max-width:800px; }
+  #ix-head ~ #cx-body > .cx-card { border:0;padding:0;background:none;margin:0 0 1.4rem;box-shadow:none; } #ix-head ~ #cx-body > .cx-card > .cxf { border:0;margin-top:0.4rem;padding-top:0; } #ix-head ~ #cx-body > .cx-sec { border:0;border-bottom:1px solid var(--border);border-radius:0;margin:0;background:none; } #ix-head ~ #cx-body > .cx-sec .cx-sec-h { padding-left:0;padding-right:0; }
+  .ix-last { display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--canvas-warm);border:1px solid var(--border);border-radius:6px;padding:0.55rem 0.8rem;margin-bottom:1.1rem;font-size:0.875rem; } .ix-last > span { flex:1 1 14rem; }
+  .ix-home { max-width:620px;margin-top:1rem; } .ix-home .cx-btns { margin-top:1rem; }
+}
+.ix-p { font-size:0.9rem;color:var(--ink-mid);margin-bottom:0.9rem;line-height:1.5; } .ix-l { font-size:0.8125rem;font-weight:600;color:var(--ink-mid);margin:1.4rem 0 0.2rem; }
+.ix-line { display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap;padding:0.75rem 0;border-bottom:1px solid var(--border);font-size:0.9rem; } .ix-line > span:first-child { flex:1 1 14rem;min-width:0;overflow-wrap:anywhere; } .ix-line b { font-weight:500; } .ix-line .cx-sub { display:block;margin-top:0.15rem; }
+.ix-sw { display:flex;align-items:center;gap:0.6rem;font-size:0.8125rem;color:var(--ink-soft);cursor:pointer; } .ix-sw input { appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:10px;background:var(--line2);position:relative;margin:0;cursor:pointer;flex:none;transition:background 0.15s; } .ix-sw input::after { content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left 0.15s; } .ix-sw input:checked { background:var(--green); } .ix-sw input:checked::after { left:16px; } .ix-sw input:focus-visible { outline:2px solid var(--ink);outline-offset:2px; }
+.ix-msg { font-size:0.875rem;color:var(--ink);margin-bottom:0.7rem; } .ix-msg:empty { display:none; } .ix-msg.bad { color:var(--red); }
+/* v1.108.0: household Activity (Andy, Dec 31: "Pills on right are out of whack"). The Codes rows had taken the padding and broke words in the pills. */
+#hdtab-activity .hd-hist-row { padding:0.7rem 0.9rem;border-radius:6px;gap:1rem;word-break:normal;overflow-wrap:anywhere; } #hdtab-activity .hd-hist-main { flex:1; }
+.t-pill { flex:none;white-space:nowrap;word-break:normal; } #hdtab-activity .t-resolved { background:var(--green-bg);color:var(--green); } #hdtab-activity .t-scheduled { background:var(--purple-bg,var(--border));color:var(--purple); } #hdtab-activity .t-open { background:var(--red-bg);color:var(--red); }
+/* the folder picker */
+.ix-pk { border:1px solid var(--line2);border-radius:6px;padding:0.8rem;margin-top:0.4rem; } .ix-pc { display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.875rem;color:var(--ink-soft);padding:0 0.3rem 0.6rem; } .ix-pc b { color:var(--ink);font-weight:600; } .ix-crumb { background:none;border:0;padding:2px 0;font:inherit;color:var(--ink-mid);cursor:pointer;text-decoration:underline;text-underline-offset:3px; } .ix-crumb:hover { color:var(--ink); }
+.ix-pl { max-height:290px;overflow-y:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border); } .ix-pr { display:flex;align-items:center;gap:0.3rem;border-radius:5px;padding-left:0.4rem; } .ix-pr + .ix-pr { border-top:1px solid var(--border); } .ix-pr:hover { background:var(--canvas-warm); } .ix-pr input { flex:none;margin:0;width:16px;height:16px;cursor:pointer;accent-color:var(--green); } .ix-po { flex:1;min-width:0;display:flex;justify-content:space-between;gap:1rem;background:none;border:0;padding:0.6rem 0.6rem;font:inherit;font-size:0.9rem;color:var(--ink);text-align:left;cursor:pointer; } .ix-po:disabled { color:var(--ink-soft);cursor:default; }
+.ix-pn { font-size:0.8125rem;color:var(--ink-soft);margin:0.7rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem; } .ix-tag { display:inline-flex;align-items:center;gap:0.3rem;background:var(--border);color:var(--ink);border-radius:5px;padding:0.15rem 0.2rem 0.15rem 0.5rem; } .ix-tag button { background:none;border:0;color:var(--ink-soft);font:inherit;font-size:1rem;line-height:1;cursor:pointer;padding:0 0.25rem; } .ix-tag button:hover { color:var(--ink); }
+
+/* the column check */
+.ix-ct { font-weight:600;margin-bottom:0.3rem; } .ix-cg { display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0.7rem 1rem; } .ix-cf { display:block;min-width:0; } .ix-cf span { display:block;font-size:0.8125rem;color:var(--ink-mid);margin-bottom:0.2rem; } .ix-cf select { width:100%;margin:0;font-size:0.875rem; } .ix-cf.no select { color:var(--ink-soft); }
 </style>
 </head>
 <body data-panel="dashboard">
@@ -2125,7 +2161,7 @@ body.dark select { color-scheme:dark; }
         <div class="user-menu-item nav-mode" onclick="toggleMode()" id="um-mode">Switch to light</div>
         <div class="user-menu-item nav-reset" onclick="rwResetMenu(event)">Reset menu order</div>
         <div class="user-menu-item danger" onclick="doLogout(event)">Log out</div>
-        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.107.1</div>
+        <div style="padding:0.4rem 0.65rem 0.2rem;font-size:0.8125rem;color:rgba(255,255,255,0.55);">Dashboard v1.108.0</div>
       </div>
       <div class="sidebar-rw">Powered by <span>RestWerks</span></div>
     </div>
@@ -4048,7 +4084,7 @@ function renderSources() {
   h += '</div>';
   // Uploads
   h += '<div class="src-card"><div class="src-head"><b>Uploads</b></div><div class="src-note">Exports from systems Andi does not connect to. The newest file of each kind is the one Andi reads.</div>';
-  [['ipoint', 'iPoint customers'], ['ovrc', 'OvrC customers'], ['salesorders', 'iPoint sales orders']].forEach(function (u) {
+  [['ipoint', 'Client list'], ['salesorders', 'Sales orders'], ['ovrc', 'Monitoring list']].forEach(function (u) {
     var b = (d.uploads || {})[u[0]];
     h += '<div class="src-row"><span><b>' + u[1] + '</b> ' + (b ? esc(b.filename) + ', ' + srcFmtDate(b.created_at) : 'none yet') + '</span>' +
       '<input type="file" id="src-up-' + u[0] + '" accept=".csv,.xlsx" style="display:none;" onchange="srcUpload(\'' + u[0] + '\', this)" />' +
@@ -4117,8 +4153,8 @@ function srcDocsHtml(d, ms) {
   if (err) h += '<div class="set-readonly">Microsoft did not answer the last check: ' + esc(err.error) + '</div>';
   if (note) h += '<div class="set-readonly">' + esc(note.notice) + '</div>';
   var o = x.official || [];
-  h += '<div class="src-note"><b>Andi Company Documents</b> (these win when files disagree)</div>';
-  if (!o.length) h += '<div class="set-readonly">' + (listed ? 'No files there yet. Make a folder named _Andi Company Documents on the site and put your handbook in it.' : 'Looking for the folder.') + '</div>';
+  h += '<div class="src-note"><b>Company documents</b> (these win when files disagree)</div>';
+  if (!o.length) h += '<div class="set-readonly">' + (listed ? 'No files there yet. Pick the folders on a computer, in the Company Index under Sources.' : 'Looking for the folder.') + '</div>';
   o.forEach(function (f) {
     var ok = f.status === 'read';
     h += '<div class="src-row"><span><b>' + esc(f.name) + '</b>' + (f.date ? ' ' + srcFmtDay(f.date) : '') + '</span><span class="src-tag ' + (ok ? 'ok' : 'wait') + '">' + (ok ? 'Read ' + srcFmtDate(f.read_at) : f.status === 'new' ? 'Reading soon' : 'Could not read' + (f.note ? ': ' + esc(f.note) : '')) + '</span></div>';
@@ -4238,7 +4274,7 @@ async function srcOpenRun(id, quiet) {
   var batch = r.applied_batch_id ? (_src.batches || []).filter(function (b) { return b.id === r.applied_batch_id; })[0] : null;
   _src.canApply = !r.applied_batch_id && p.version && p.version >= '0.3.0';
   h += '<div class="src-ph">' + esc(r.household_name || '') + (p.house && p.house.address ? ' · ' + esc(p.house.address) : '') + '</div>';
-  h += '<div class="src-sub">Sources: ' + Object.keys(p.sources || {}).map(function (k) { return esc(k) + ': ' + esc(p.sources[k]); }).join(' · ') + '</div>';
+  h += '<div class="src-sub">Sources: ' + Object.keys(p.sources || {}).map(function (k) { return esc({ microsoft: 'Company files', slack: 'Team chat', ipoint: 'Client list', salesorders: 'Sales orders', ovrc: 'Monitoring list' }[k] || rwSvc(k)) + ': ' + esc(p.sources[k]); }).join(' · ') + '</div>';
   if (r.applied_batch_id) {
     h += '<div class="src-apply"><b>Added to the household</b>' + (r.applied_at ? ' ' + srcFmtDate(r.applied_at) : '') + (r.applied_by ? ' by ' + esc(r.applied_by) : '') + '. ';
     if (batch && batch.status === 'applied') h += '<button class="btn-ghost" onclick="srcUndo(' + batch.id + ')">Undo this import</button> <button class="btn-ghost" onclick="srcKeep(' + batch.id + ')">Looks good</button>';
@@ -4281,7 +4317,7 @@ async function srcOpenRun(id, quiet) {
       (x.client_changed && x.client_text ? '<div class="src-sub src-ct">' + esc(hearer) + ' hears: ' + esc(x.client_text) + '</div>' : '') + '</div>';
   }).join(''));
   sec('How they like to be handled', (p.preferences || []).map(function (x) { return '<div class="src-pr">' + esc(x.text) + '<div class="src-sub">' + srcSrcList([x.source]) + '</div></div>'; }).join(''));
-  sec('Active', (p.active || []).map(function (x) { return '<div class="src-pr">OvrC: ' + esc(x.name || '') + (x.status ? ' · ' + esc(x.status) : '') + '</div>'; }).join('') + (p.last_slack_activity ? '<div class="src-pr">Last job channel message: ' + srcFmtDay(p.last_slack_activity) + '</div>' : ''));
+  sec('Active', (p.active || []).map(function (x) { return '<div class="src-pr">Monitoring: ' + esc(x.name || '') + (x.status ? ' · ' + esc(x.status) : '') + '</div>'; }).join('') + (p.last_slack_activity ? '<div class="src-pr">Last job channel message: ' + srcFmtDay(p.last_slack_activity) + '</div>' : ''));
   sec('Gaps in the documents', (p.gaps || []).map(function (x) { return '<div class="src-pr">' + esc(x.text) + '<div class="src-sub">' + srcSrcList([x.source]) + '</div></div>'; }).join(''));
   if ((p.notes || []).length) sec('Notes from the run', '<div class="src-sub">' + p.notes.map(esc).join('<br>') + '</div>');
   h += '</div>';
@@ -4436,7 +4472,7 @@ function renderOnCall() {
   else if (now.assigned_user_id) line = 'In on call hours, but <b>' + esc(ocName(now.assigned_user_id)) + '</b> is scheduled and is ' + (now.unavailable === 'no_cell' ? 'missing a cell phone' : 'no longer on the team') + (now.backup_user_id ? ', so pages go to the backup, <b>' + esc(ocName(now.backup_user_id)) + '</b>.' : ', so nobody would be paged.');
   else line = 'In on call hours, but nobody is scheduled.' + (now.backup_user_id ? ' Pages go to the backup, <b>' + esc(ocName(now.backup_user_id)) + '</b>.' : '');
   html += '<div class="oc-now">' + line + '</div>';
-  html += '<div class="set-section-note" style="margin:0.6rem 0 0;">A handoff pages only when it needs help tonight: something critical or high, a client who asks for a call, or a client who answers tonight when Andi asks. A client who says it can wait is never paged. The on call tech gets a text from the tech line with a link to the ticket and a tag in the on call channel, and the client is told he was notified only after one of them went out. Slack gets every ticket at any hour.</div>';
+  html += '<div class="set-section-note" style="margin:0.6rem 0 0;">A handoff pages only when it needs help tonight: something critical or high, a client who asks for a call, or a client who answers tonight when Andi asks. A client who says it can wait is never paged. The on call tech gets a text from the tech line with a link to the ticket and a tag in the on call channel, and the client is told he was notified only after one of them went out. Your team chat gets every ticket at any hour.</div>';
   html += '</div>';
 
   // Switch and hours
@@ -4515,12 +4551,12 @@ function renderOnCall() {
 
   // v1.92.0: Slack
   html += '<div class="set-section">';
-  html += '<div class="set-section-title">Slack</div>';
+  html += '<div class="set-section-title">Team chat</div>';
   var sl = c.slack;
   if (!sl) {
     html += '<div class="set-section-note">Slack needs the latest portal update.</div>';
   } else if (sl.connected) {
-    html += '<div class="oc-now">Connected' + (sl.team ? ' to <b>' + esc(sl.team) + '</b>' : '') + '. The catch all is <b>' + esc(sl.channel_id || '') + '</b>: every ticket posts there once, at any hour, and everything after it goes in its thread.</div>';
+    html += '<div class="oc-now">Slack, connected' + (sl.team ? ' to <b>' + esc(sl.team) + '</b>' : '') + '. The catch all is <b>' + esc(sl.channel_id || '') + '</b>: every ticket posts there once, at any hour, and everything after it goes in its thread.</div>';
     // v1.93.0: the on call channel
     html += '<div class="oc-sub">On call channel</div>';
     html += '<div class="set-section-note" style="margin:0 0 0.5rem;">Real pages only, with the person tagged, so nobody mutes it. ' + (sl.oncall_channel_id ? 'Pages post in <b>' + esc(sl.oncall_channel_id) + '</b>.' : 'Not set: pages post in the catch all.') + ' Invite the app to the channel first.</div>';
@@ -4535,7 +4571,7 @@ function renderOnCall() {
     html += '<div class="set-section-note">Paste your Slack app\'s Bot User OAuth Token (it starts with xoxb) and the ID of the channel it should post in (channel details, at the bottom, starts with C). Invite the app to that channel first. RestWerks checks both with Slack and posts a hello before saving.</div>';
     html += '<div class="oc-slack"><input class="fld-input" type="password" id="oc-slack-token" placeholder="xoxb..." autocomplete="off" /><input class="fld-input" type="text" id="oc-slack-channel" placeholder="Channel ID" autocomplete="off" /><button class="btn-primary" id="oc-slack-go" onclick="ocSlackConnect()">Connect</button></div>';
   } else {
-    html += '<div class="set-section-note">Slack is not connected. An owner connects it here.</div>';
+    html += '<div class="set-section-note">Team chat is not connected. An owner connects it here.</div>';
   }
   html += '<div class="oc-err" id="oc-err-slack"></div>';
   html += '</div>';
@@ -4553,12 +4589,12 @@ function renderOnCall() {
       var tags = '';
       if (pg.paged_user_id) tags += '<span class="oc-tag' + (pg.notified ? ' good' : ' warn') + '">' + (pg.notified ? 'Paged ' : 'Page failed ') + esc(ocName(pg.paged_user_id)) + (pg.target === 'backup' ? ' (backup)' : '') + '</span>';
       else if (pg.tier) tags += '<span class="oc-tag warn">Nobody to page</span>';
-      else tags += '<span class="oc-tag">Slack only</span>';
+      else tags += '<span class="oc-tag">Chat only</span>';
       if (pg.backup_user_id) tags += '<span class="oc-tag warn">Backup paged ' + esc(ocName(pg.backup_user_id)) + '</span>';
       if (pg.with_client) tags += '<span class="oc-tag good">With the client</span>';
       else if (pg.acked) tags += '<span class="oc-tag good">Acknowledged</span>';
       else if (pg.no_response) tags += '<span class="oc-tag warn">No response</span>';
-      if (pg.slack_ok === false) tags += '<span class="oc-tag warn">Slack failed</span>';
+      if (pg.slack_ok === false) tags += '<span class="oc-tag warn">Chat failed</span>';
       html += '<div class="oc-page"><div>' + esc(when) + '<small>' + esc(from) + '</small></div><div>' + esc(what) + (pg.why ? '<small>' + esc(pg.why) + '</small>' : '') + '</div><div>' + tags + '</div></div>';
     });
     html += '</div>';
@@ -4567,7 +4603,7 @@ function renderOnCall() {
   // My Andi (v1.94.0: the tech line's name wherever a person reads it)
   html += '<div class="set-section">';
   html += '<div class="set-section-title">My Andi</div>';
-  html += '<div class="set-section-note">The number your team texts to reach Andi from the field, and the number pages come from. The same Andi answers in My Andi on the desktop. After a page, text "got it" to take it, and text what you did on the call; it goes on the house record and Slack, never to the client.</div>';
+  html += '<div class="set-section-note">The number your team texts to reach Andi from the field, and the number pages come from. The same Andi answers in My Andi on the desktop. After a page, text "got it" to take it, and text what you did on the call; it goes on the house record and your team chat, never to the client.</div>';
   html += '<div class="oc-ro">' + (c.tech_line_number ? esc(fmtPhone(c.tech_line_number)) : '<span style="color:var(--ink-soft);">Not assigned yet</span>') + '</div>';
   html += '</div>';
 
@@ -6171,7 +6207,7 @@ async function hdSlackPick() {
     var res = await rwFetch('/api/slack/channels');
     var data = await res.json();
     if (!res.ok) { if (row) row.innerHTML = ''; if (err) err.textContent = data.error || 'Could not load channels.'; return; }
-    if (!data.connected) { if (row) row.innerHTML = '<span style="font-size:0.82rem;color:var(--ink-soft);">Slack is not connected. An owner connects it in Settings, On call.</span>'; return; }
+    if (!data.connected) { if (row) row.innerHTML = '<span style="font-size:0.82rem;color:var(--ink-soft);">Team chat is not connected. An owner connects it in Settings, On call.</span>'; return; }
     var want = String((_hd && _hd.name) || '').toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length > 2; });
     var chans = data.channels || [];
     // A likely match first (a word of the household name in the channel name), the rest after. Never picked for you.
@@ -6183,7 +6219,7 @@ async function hdSlackPick() {
       '<span id="hd-slack-selwrap">' + hdSlackSelect('') + '</span>';
     h += '<button class="btn-primary" onclick="hdSlackSave()">Save</button><button class="btn-ghost" onclick="renderHdSlack()">Cancel</button>';
     if (row) row.innerHTML = h;
-    if (data.partial && err) err.textContent = 'Slack stopped the list early; some channels may be missing. Try again in a minute.';
+    if (data.partial && err) err.textContent = 'The list was cut short; some channels may be missing. Try again in a minute.';
   } catch (e) { if (row) row.innerHTML = ''; if (err) err.textContent = 'Connection error.'; }
 }
 function renderHdSlack() { var el = document.getElementById('hd-slack'); if (el && _hd) el.innerHTML = hdSlackHtml(_hd); }
@@ -6210,8 +6246,8 @@ function hdField(label, id, val) {
 // v1.100.0: phones and emails only iPoint knows. Andi does not go by them until a teammate confirms whose each one is.
 function hdLeadsHtml(h, people) {
   var L = (h.contact_leads || []).filter(function (l) { return !(l.landline && people.some(function (p) { return p.client_id === l.client_id; })); }); if (!L.length) return '';
-  return '<div class="hd-block-title" style="margin-top:1.3rem;">Not confirmed yet</div><div class="hd-person-sub" style="margin-bottom:0.5rem;">From iPoint. Andi will not go by these until someone confirms them.</div>' + L.map(function (l) {
-    return '<div class="hd-code-row"><div><b>' + esc(l.kind === 'phone' ? cxPhone(l.value) : l.value) + '</b><div class="hd-person-sub">' + esc([l.label, l.source].filter(Boolean).join(' · ')) + '</div></div>' +
+  return '<div class="hd-block-title" style="margin-top:1.3rem;">Not confirmed yet</div><div class="hd-person-sub" style="margin-bottom:0.5rem;">From your client list. Andi will not go by these until someone confirms them.</div>' + L.map(function (l) {
+    return '<div class="hd-code-row"><div><b>' + esc(l.kind === 'phone' ? cxPhone(l.value) : l.value) + '</b><div class="hd-person-sub">' + esc([l.label, rwSvc(l.source)].filter(Boolean).join(' · ')) + '</div></div>' +
       '<div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;"><select class="hd-input" id="hd-lead-' + parseInt(l.id, 10) + '" aria-label="Whose is it" style="width:auto;">' + (people.length === 1 ? '' : '<option value="">Whose is it?</option>') + people.map(function (p) { return '<option value="' + parseInt(p.client_id, 10) + '">' + esc(((p.first_name || '') + ' ' + (p.last_name || '')).trim()) + '</option>'; }).join('') + '</select>' +
       '<button class="hd-save" onclick="hdLead(' + parseInt(l.id, 10) + ',\'confirm\')">Confirm</button>' + (l.kind === 'phone' && l.landline !== undefined ? (l.landline ? '<button class="hd-mini" onclick="hdLead(' + parseInt(l.id, 10) + ',\'cell\')">Not a landline</button>' : '<button class="hd-mini" title="Keep it for calls. It is never texted." onclick="hdLead(' + parseInt(l.id, 10) + ',\'landline\')">Landline</button>') : '') + '<button class="btn-ghost" onclick="hdLead(' + parseInt(l.id, 10) + ',\'dismiss\')">Not theirs</button></div></div>';
   }).join('') + '<span class="hd-err" id="hd-lead-err"></span>';
@@ -6256,7 +6292,7 @@ function renderHouseholdDetail() {
   if (!removed) peopleHtml += hdLeadsHtml(h, activePeople);
   // v1.93.0: the household's own Slack channel. Picked from the channels the shop's app can see; never matched by
   // itself. This client's tickets then post there, with a one line pointer in the catch all.
-  if (!removed) peopleHtml += '<div class="hd-block-title" style="margin-top:1.3rem;">Slack channel</div><div id="hd-slack">' + hdSlackHtml(h) + '</div>';
+  if (!removed) peopleHtml += '<div class="hd-block-title" style="margin-top:1.3rem;">Team chat channel</div><div id="hd-slack">' + hdSlackHtml(h) + '</div>';
   if (removedPeople.length) {
     peopleHtml += '<div style="margin-top:0.6rem;">';
     removedPeople.forEach(function(p) { peopleHtml += personRowHtml(p, true); });
@@ -6318,7 +6354,7 @@ function renderHouseholdDetail() {
     '<div class="hd-block-title">Files</div>' +
     '<div style="color:var(--ink-soft);font-size:0.8rem;margin-bottom:0.8rem;">Documents stored with this household. The sales order is saved here when you import it; add change orders, scopes, or anything else.</div>' +
     '<div id="hd-docs-list"><div style="color:var(--ink-soft);font-size:0.8rem;">Loading documents...</div></div>' +
-    '<label class="doc-add-btn">+ Add document<input type="file" style="display:none;" onchange="pickDocument(this,' + (_hd && _hd.id ? _hd.id : 'null') + ',\'hd-docs-list\')"></label>';
+    '<label class="doc-add-btn">+ Add document<input type="file" style="display:none;" onchange="pickDocument(this,' + (_hd && _hd.id ? _hd.id : 'null') + ',\'hd-docs-list\')"></label>' + hdDryHtml();
   var tabs = [
     { id: 'system',   label: 'System',   html: systemHtml },
     { id: 'people',   label: 'People',   html: peopleHtml },
@@ -6391,10 +6427,10 @@ async function hdLoadHistory() {
   try {
     var res = await rwFetch('/api/households/' + _hd.id + '/history'); var rows = await res.json();
     if (!res.ok) { el.innerHTML = '<div class="hd-person-sub">' + esc(rows.error || 'Could not load.') + '</div>'; return; }
-    if (!rows.length) { el.innerHTML = '<div class="hd-person-sub">No history yet. A dry run in Settings, Sources can add it from your files and Slack.</div>'; return; }
+    if (!rows.length) { el.innerHTML = '<div class="hd-person-sub">No history yet. A dry run can add it from your files and team chat.</div>'; return; }
     var canEdit = rwCan('imports');
     el.innerHTML = rows.map(function (x) {
-      var src = x.from_names ? 'from file names' : [x.source_label, x.source_ref].filter(Boolean).join(': ');
+      var src = x.from_names ? 'from file names' : [rwSvc(x.source_label), x.source_ref].filter(Boolean).join(': ');
       return '<div class="hd-hist-row' + (x.audience === 'team' ? ' team' : '') + '"><div>' + (x.happened_at ? '<b>' + esc(srcFmtHist(x.happened_at, x.date_precision)) + '</b> · ' : '') + esc(x.text) +
         (x.audience === 'client' && x.client_text && x.client_text !== x.text ? '<div class="hd-person-sub">Client hears: ' + esc(x.client_text) + '</div>' : '') +
         '<div class="hd-person-sub">' + (x.source_url ? '<a href="' + esc(x.source_url) + '" target="_blank" rel="noopener">' + esc(src) + '</a>' : esc(src)) + '</div></div>' +
@@ -6579,7 +6615,7 @@ function histMetaLine(parts) {
 }
 function pillFor(st) {
   var cls = st === 'resolved' ? 't-resolved' : (st === 'scheduled' ? 't-scheduled' : 't-open');
-  return '<span class="t-pill ' + cls + '">' + (st.charAt(0).toUpperCase() + st.slice(1)) + '</span>';
+  return '<span class="t-pill ' + cls + '">' + (st.charAt(0).toUpperCase() + st.slice(1)).replace('_', ' on ') + '</span>';
 }
 
 // Activity (Phase C2): tickets, follow ups, and notes interleaved in one chronological stream,
@@ -11452,7 +11488,7 @@ async function loadClientIndex() {
 function cxStartPoll() { if (_cx.poll) return; _cx.poll = setInterval(async function () {
   try { var r = await rwFetch('/api/library-index'); var j = await r.json(); if (!r.ok) return;
     var was = _cx.data && _cx.data.running; _cx.data = j;
-    if (!j.running) { cxStopPoll(); if (was) { cxBadge(); if (_cx.view === 'list') { cxRender(); cxList(); } } return; }
+    if (!j.running) { cxStopPoll(); if (was) { cxBadge(); if (_cx.view === 'list' || _cx.view === 'scan') { cxRender(); cxList(); } } return; }
     var p = document.getElementById('cx-progress'); if (p) p.innerHTML = cxProgressHtml(j.running);
   } catch (e) {} }, 5000); }
 function cxStopPoll() { if (window._cx && _cx.poll) { clearInterval(_cx.poll); _cx.poll = null; } }
@@ -11463,7 +11499,7 @@ function cxRender() {
   var j = _cx.data, body = document.getElementById('cx-body'); if (!j) return;
   var c = j.counts || {}, last = j.done;
   var h = '<div class="cx-head"><div><div class="cx-sub">' + (last ? 'Last scanned ' + esc(cxWhen(last.finished_at)) + ' by ' + esc(last.started_by || '') + (last.partial ? ' · <b>partial</b>, run again to finish' : '') : 'Not indexed yet') +
-    ' · SharePoint, Slack, iPoint, OvrC</div></div>' +
+    ' · company files, team chat and your uploads</div></div>' +
     (j.running && !(j.running.updated_at && Date.now() - new Date(j.running.updated_at).getTime() > 4 * 60 * 1000) ? '' : '<button class="' + (last ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="cxRun()">' + (last ? 'Run full rescan' : 'Run the index') + '</button>') + '</div>';
   if (j.last && j.last.status === 'failed') h += '<div class="cx-warn">The last index stopped: ' + esc(j.last.error || 'unknown error') + '</div>';
   if (j.last && j.last.status === 'interrupted') h += '<div class="cx-warn">' + esc(j.last.error || 'The last index was cut off.') + '</div>';
@@ -11492,7 +11528,7 @@ function cxRender() {
   if (s0.review && _cx.filter === 'later') h += '<div class="cx-btns" style="margin:0 0 0.9rem;"><button class="btn-ghost cx-opt" onclick="cxReview()">Go through them anyway</button></div>';
   h += '<div class="cx-search"><input class="fld-input" id="cx-q" placeholder="Search everyone by name, town or channel" value="' + esc(_cx.q) + '" oninput="cxSearch(this.value)"><span class="cx-sub" id="cx-count"></span></div>';
   h += '<div class="cx-list" id="cx-list"><div class="hh-empty">Loading...</div></div>';
-  h += '<div class="cx-sec" style="margin-top:0.9rem;"><button class="cx-sec-h" onclick="_cx.scanOpen=!_cx.scanOpen;cxRender();cxList();"><span>' + (_cx.scanOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Scan details</span><span class="cx-sub">What the last scan read, Slack channels and file types. Nothing here waits on you.</span></button></div>';
+  h += '<div class="cx-sec" style="margin-top:0.9rem;"><button class="cx-sec-h" onclick="_cx.scanOpen=!_cx.scanOpen;cxRender();cxList();"><span>' + (_cx.scanOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Scan details</span><span class="cx-sub">What the last scan read, chat channels and file types. Nothing here waits on you.</span></button></div>';
   if (!_cx.scanOpen) { body.innerHTML = h; return; }
   var qs = j.questions || [];
   if (qs.length) {
@@ -11505,7 +11541,7 @@ function cxRender() {
   }
   if (j.can_join && last && last.summary) {
     var jn = (last.summary.joinable || []);
-    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.joinOpen=!_cx.joinOpen;cxRender();cxList();"><span>' + (_cx.joinOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Slack join</span><span class="cx-sub">' + jn.length + ' live job channels the app is not in yet</span></button>';
+    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.joinOpen=!_cx.joinOpen;cxRender();cxList();"><span>' + (_cx.joinOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">Join job channels</span><span class="cx-sub">' + jn.length + ' live job channels the app is not in yet</span></button>';
     if (_cx.joinOpen) {
       h += '<div class="cx-q"><div>The index reads a channel\'s last post only after the RestWerks app joins it. Each join shows a grey "joined the channel" line there. Nothing joins until you start it here.</div>' +
         '<div class="cx-btns"><input class="fld-input" id="cx-join-q" placeholder="Search channels, like lenk" style="max-width:16rem;" oninput="cxJoinFilter(this.value)"></div><div id="cx-join-list"></div>' +
@@ -11517,7 +11553,7 @@ function cxRender() {
   }
   if (last && last.summary && ((last.summary.notes || []).length || (last.summary.setAside || []).length || (last.summary.autoTemplates || []).length)) {
     var s = last.summary;
-    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.notesOpen=!_cx.notesOpen;cxRender();cxList();"><span>' + (_cx.notesOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">About this index</span><span class="cx-sub">' + (s.counts ? s.counts.folders + ' folders, ' + s.counts.channels + ' channels, ' + s.counts.ipoint + ' iPoint rows, ' + s.counts.ovrc + ' OvrC rows' + (s.counts.orders ? ', ' + s.counts.orders + ' sales orders' : '') : '') + '</span></button>';
+    h += '<div class="cx-sec"><button class="cx-sec-h" onclick="_cx.notesOpen=!_cx.notesOpen;cxRender();cxList();"><span>' + (_cx.notesOpen ? '▾' : '▸') + '</span><span class="cx-sec-t">About this index</span><span class="cx-sub">' + (s.counts ? s.counts.folders + ' folders, ' + s.counts.channels + ' channels, ' + s.counts.ipoint + ' client list rows, ' + s.counts.ovrc + ' monitoring rows' + (s.counts.orders ? ', ' + s.counts.orders + ' sales orders' : '') : '') + '</span></button>';
     if (_cx.notesOpen) {
       h += (s.notes || []).map(function (n) { return '<div class="cx-li">' + esc(n) + '</div>'; }).join('');
       if ((s.autoTemplates || []).length) h += '<div class="cx-li">Set aside as blank templates (in five or more client folders): ' + esc(s.autoTemplates.join(', ')) + '</div>';
@@ -11546,7 +11582,7 @@ async function cxList() {
     if (!_cx.rows.length) { el.innerHTML = '<div class="hh-empty">' + (_cx.data && _cx.data.done ? 'Nothing here.' : 'Run the index to see your clients.') + '</div>'; return; }
     el.innerHTML = '<div class="cx-row cx-hdr"><div>Client</div><div>In RestWerks?</div><div>Last sold</div><div>Found in</div></div>' + _cx.rows.map(function (c) {
       return '<div class="cx-row" onclick="cxOpen(\'' + cxJs(c.client_key) + '\')"><div><div class="cx-name">' + esc(c.name) + '</div><div class="cx-sub">' + esc(c.place || '') + '</div></div>' +
-        '<div>' + cxState(c) + '</div><div class="cx-why">' + esc(cxDay(c.last_sale)) + '</div><div class="cx-sub">' + esc((c.found || []).join(' · ')) + '</div></div>';
+        '<div>' + cxState(c) + '</div><div class="cx-why">' + esc(cxDay(c.last_sale)) + '</div><div class="cx-sub">' + esc((c.found || []).map(function (x) { return rwSvc(x); }).join(' · ')) + '</div></div>';
     }).join('') + (_cx.rows.length < _cx.total ? '<div style="padding:0.7rem;text-align:center;"><button class="btn-ghost cx-opt" onclick="cxMore()">Show more (' + (_cx.total - _cx.rows.length) + ' left)</button></div>' : '');
   } catch (e) { el.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
 }
@@ -11612,12 +11648,12 @@ function cxSecs(c) {
   var src = [];
   fl.forEach(function (f) { src.push({ t: 'Folder: ' + f.name + ' (' + f.files + ' files' + (f.mb ? ', ' + f.mb + ' MB' : '') + (f.newest ? ', newest ' + cxMonth(f.newest) : '') + ')', s: f.site, url: f.url }); });
   sa.forEach(function (f) { src.push({ t: 'Presale folder: ' + f.name + ' (' + f.files + ' files)', s: f.site, url: f.url }); });
-  ch.forEach(function (x) { src.push({ t: '#' + x.name + ' (' + ({ job: 'job or service', design: 'design, team only', old: 'old numbered format' }[x.kind] || x.kind) + (x.archived ? ', archived' : '') + (x.private ? ', private' : '') + ')' + (x.lastAt ? ' last post ' + cxMonth(x.lastAt) : (x.member ? ' no real post found' : ' app not in it')), s: 'Slack',
+  ch.forEach(function (x) { src.push({ t: '#' + x.name + ' (' + ({ job: 'job or service', design: 'design, team only', old: 'old numbered format' }[x.kind] || x.kind) + (x.archived ? ', archived' : '') + (x.private ? ', private' : '') + ')' + (x.lastAt ? ' last post ' + cxMonth(x.lastAt) : (x.member ? ' no real post found' : ' app not in it')), s: 'Team chat',
     join: (_cx.data && _cx.data.can_join && x.kind === 'job' && !x.member && !x.archived && !x.private) ? x.id : null }); });
-  (d.ipoint || []).forEach(function (x) { src.push({ t: x.label + (x.job ? ' : ' + x.job : '') + (x.city ? ', ' + x.city : ''), s: 'iPoint' }); });
-  (d.ovrc || []).forEach(function (x) { src.push({ t: x.label + (x.status ? ' (' + x.status + ')' : ''), s: 'OvrC' }); });
+  (d.ipoint || []).forEach(function (x) { src.push({ t: x.label + (x.job ? ' : ' + x.job : '') + (x.city ? ', ' + x.city : ''), s: 'Client list' }); });
+  (d.ovrc || []).forEach(function (x) { src.push({ t: x.label + (x.status ? ' (' + x.status + ')' : ''), s: 'Monitoring list' }); });
   (d.households || []).forEach(function (x) { src.push({ t: x.name, s: 'RestWerks household', hh: x.id }); });
-  if (d.orderCount) src.push({ t: d.orderCount + ' sales order' + (d.orderCount === 1 ? '' : 's') + (d.lastSale ? ', last sold ' + cxDay(d.lastSale) : ''), s: 'iPoint orders' });
+  if (d.orderCount) src.push({ t: d.orderCount + ' sales order' + (d.orderCount === 1 ? '' : 's') + (d.lastSale ? ', last sold ' + cxDay(d.lastSale) : ''), s: 'Sales order list' });
   S.push({ id: 'src', title: 'Where this came from', sum: src.length + ' places', items: src });
   if ((c.need_items || []).length) S.push({ id: 'need', title: 'Needs you', sum: '', items: c.need_items.map(function (n) { return { t: n.text, ask: true }; }) });
   var all = function (k) { return [].concat.apply([], fl.map(function (f) { return f[k] || []; })); };
@@ -11637,8 +11673,8 @@ function cxDetail() {
   var S = cxSecs(c);
   var h = '<button class="btn-ghost" onclick="cxBack()">← Back to Company Index</button>';
   h += '<div class="cx-card"><div class="cx-ttl">' + esc(c.name) + ' ' + cxChip(c.status) + (c.household_id ? ' <button class="btn-ghost" onclick="enterHousehold(' + parseInt(c.household_id, 10) + ')">Open household</button>' : ' <span class="cx-chip cx-ignore">Not in RestWerks yet</span>') + '</div>' +
-    '<div class="cx-sub">' + esc(c.place || '') + (c.place ? ' · ' : '') + esc(c.why || '') + '</div>' +
-    (c.ask ? '<div class="cx-ask">' + esc(c.ask) + '</div>' : '') + (_cxf && _cxf.key === c.client_key && (_cxf.done || _cxf.d.open || _cxf.d.same_as) ? cxfHtml() + (_cxf.d.open ? '' : cxDecideBtns(c)) : cxDecideBtns(c)) +
+    '<div class="cx-sub">' + esc(c.place || '') + (c.place ? ' · ' : '') + esc(rwSvc(c.why)) + '</div>' +
+    (c.ask ? '<div class="cx-ask">' + esc(rwSvc(c.ask)) + '</div>' : '') + (_cxf && _cxf.key === c.client_key && (_cxf.done || _cxf.d.open || _cxf.d.same_as) ? cxfHtml() + (_cxf.d.open ? '' : cxDecideBtns(c)) : cxDecideBtns(c)) +
     (c.decision ? '<div class="cx-sub">' + esc({ yes: 'Marked yes', no: 'Marked not a client', unsure: 'Left for later', belongs: 'Marked as another client\'s' }[c.decision] || c.decision) + ' by ' + esc(c.decided_by || '') + ' ' + esc(cxWhen(c.decided_at)) + ' · <button class="btn-ghost" onclick="cxDecide(\'' + cxJs(c.client_key) + '\',\'clear\')">Clear</button></div>' : '') +
     cxSendHtml(c) + '<div class="cx-msg" id="cx-dec-err"></div></div>';
   h += S.map(function (s) {
@@ -11738,7 +11774,7 @@ function cxfHtml() {
     if (a.gone) return;
     if (a.typed) { h += '<div class="cxf-a cxf-new">' + inp(i, 'street', 'Street address', '2 1 13rem') + inp(i, 'city', 'City', '1 1 8rem') + inp(i, 'state', 'State', '0 1 4.5rem') + inp(i, 'zip', 'ZIP', '0 1 5.5rem') + (d.addresses.length || f.homes.length > 1 ? '<button class="btn-ghost" aria-label="Take this address off" onclick="cxfDrop(' + i + ')">Remove</button>' : '') + '</div>'; return; }
     var os = (d.orders || []).filter(function (o) { return o.guess === i; }), last = os.map(function (o) { return o.date || ''; }).sort().pop();
-    h += '<label class="cxf-a' + (a.on ? ' on' : '') + '"><input type="checkbox"' + (a.on ? ' checked' : '') + ' onchange="cxfTick(' + i + ')"><span><b>' + esc(cxfAddr(a)) + '</b><span class="cx-sub">' + esc('From ' + (a.from || []).map(function (x) { return x === 'orders' ? 'sales orders' : x; }).join(' and ') + (os.length ? ' · ' + os.length + ' sales order' + (os.length === 1 ? '' : 's') + (last ? ', last ' + cxDay(last) : '') : '')) + '</span></span></label>';
+    h += '<label class="cxf-a' + (a.on ? ' on' : '') + '"><input type="checkbox"' + (a.on ? ' checked' : '') + ' onchange="cxfTick(' + i + ')"><span><b>' + esc(cxfAddr(a)) + '</b><span class="cx-sub">' + esc('From ' + (a.from || []).map(function (x) { return x === 'orders' ? 'sales orders' : rwSvc(x, true); }).join(' and ') + (os.length ? ' · ' + os.length + ' sales order' + (os.length === 1 ? '' : 's') + (last ? ', last ' + cxDay(last) : '') : '')) + '</span></span></label>';
   });
   h += '<div class="cx-btns" style="margin:0;"><button class="btn-ghost cx-opt" onclick="cxfType()">Type ' + (d.addresses.length ? 'a different' : 'another') + ' address</button>' + '<button class="btn-ghost cx-opt' + (f.none ? ' cxf-on' : '') + '" aria-pressed="' + f.none + '" onclick="cxfNone(' + !f.none + ')">Load without an address</button></div>';
   if (many) {
@@ -11746,7 +11782,7 @@ function cxfHtml() {
     on.forEach(function (i) { h += '<div class="cxf-h"><label><input type="radio" name="cxf-main"' + (i === main ? ' checked' : '') + ' onchange="cxfSet(function(f){f.main=' + i + ';})"> Main home</label><span class="cxf-s">' + esc(f.homes[i].street || 'New address') + '</span><input class="fld-input" placeholder="Name it, like Condo or Cabin" aria-label="Home name" value="' + esc(f.homes[i].name || '') + '" oninput="cxfVal(' + i + ',\'name\',this.value);cxfNames()"></div>'; });
   }
   var olds = on.length ? (d.orders || []).filter(function (o) { return cxfAt('orders', o, on).i === -1 || f.orders[o.key] !== undefined; }).length : 0;
-  if (on.length && (d.channels || []).length > (many ? 0 : 1)) h += '<div class="cxf-l">Slack channels</div>' + d.channels.map(function (x) { return '<div class="cxf-r"><span>#' + esc(x.name) + '</span>' + cxfSel('channels', x.id, cxfAt('channels', x, on).i, on) + '</div>'; }).join('');
+  if (on.length && (d.channels || []).length > (many ? 0 : 1)) h += '<div class="cxf-l">Channels</div>' + d.channels.map(function (x) { return '<div class="cxf-r"><span>#' + esc(x.name) + '</span>' + cxfSel('channels', x.id, cxfAt('channels', x, on).i, on) + '</div>'; }).join('');
   h += cxfTicketHtml(on);
   if (many ? (d.orders || []).length : olds) h += '<div class="cxf-l">Sales orders</div><div class="cx-sub">Old home is a house they left. Its orders stay in History, marked, and none of its gear is used.</div>' + d.orders.map(function (o) { var a = cxfAt('orders', o, on); return '<div class="cxf-r"><span>' + esc([o.so, o.name || 'Sales order'].filter(Boolean).join(' · ')) + '<span class="cx-sub">' + esc([cxDay(o.date), o.street].filter(Boolean).join(' · ')) + (a.sure ? '' : ' <span class="cxf-q">Not sure which home, please check</span>') + '</span></span>' + cxfSel('orders', o.key, a.i, on) + '</div>'; }).join('');
   h += '<div class="cxf-l">' + (f.people ? 'People' : 'Files as') + '</div>';
@@ -11831,7 +11867,7 @@ function cxLoadPicked() { return _cxl.plans.filter(function (p) { return !p.skip
 function cxLoadBtn() { var b = document.getElementById('cx-load-go'), n = cxLoadPicked().length; if (b) { b.textContent = _cxl.busy ? 'Loading...' : 'Load ' + n + ' client' + (n === 1 ? '' : 's'); b.disabled = !n || _cxl.busy || !!_cxl.all; } var q = document.getElementById('cx-load-all'); if (q) q.disabled = _cxl.busy || !!_cxl.all; }
 function cxLoadRender() {
   var c = _cxl.counts, h = '<button class="btn-ghost" onclick="cxBack()">← Back to Company Index</button><div class="cx-card"><div class="cx-ttl">Load clients into RestWerks</div>' +
-    '<div class="cx-sub">Each one becomes a household with its people, address and sales orders. Nothing is texted or emailed to anyone. Phones and emails from iPoint go on the house as not confirmed until your team confirms them.</div>' +
+    '<div class="cx-sub">Each one becomes a household with its people, address and sales orders. Nothing is texted or emailed to anyone. Phones and emails from your client list go on the house as not confirmed until your team confirms them.</div>' +
     (c ? '<div class="cx-sub">' + c.ready + ' ready · ' + c.check + ' need a look · ' + c.skipped + ' cannot load yet</div>' : '') + '</div>';
   if (_cxl.done) h += '<div class="cx-confirm"><div><b>Loaded ' + _cxl.done.loaded.length + '.</b> ' + (_cxl.done.loaded.length > 50 ? 'They are in Households.' : _cxl.done.loaded.map(function (x) { return '<a href="#" onclick="navToHousehold(' + parseInt(x.household_id, 10) + ');return false;">' + esc(x.name) + '</a>'; }).join(' · ')) + '</div>' +
     (_cxl.done.left || []).slice(0, 50).map(function (x) { return '<div class="cx-sub">Left out: ' + esc(x.name) + '. ' + esc(x.why) + '</div>'; }).join('') + '</div>';
@@ -11962,18 +11998,23 @@ async function cxReviewLoad() {
     _cx.cards = j.cards || []; _cx.ci = 0; _cx.lastNote = ''; cxCard();
   } catch (e) { body.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
 }
+// The portal's own notes still name products; on screen they are said by the job. low: inside a sentence.
+function rwSvc(t, low) {
+  var s = String(t == null ? '' : t), u = s.replace(/\b(sold) in iPoint\b/gi, '$1').replace(/\biPoint (sales )?order(s?)\b(?! list)/g, 'sales order$2').replace(/\bin iPoint\b/g, 'on the client list').replace(/\bin OvrC\b/g, 'on the monitoring list').replace(/\biPoint( export| customers| sales order list)?\b(?![.\w]*\.\w)/g, 'client list').replace(/\bOvrC( export| customers)?\b(?![.\w]*\.\w)/g, 'monitoring list');
+  return u !== s && !low ? u.charAt(0).toUpperCase() + u.slice(1) : u;
+}
 function cxEvidence(c) {
   var d = c.detail || {}, ev = [];
-  (d.channels || []).forEach(function (x) { ev.push(['Slack', '#' + x.name + (x.archived ? ' archived' : '') + (x.kind === 'design' ? ' (design)' : x.kind === 'old' ? ' (old numbered)' : '') + (x.lastAt ? '. Last real post ' + cxMonth(x.lastAt) + '.' : x.member ? '. No real post found.' : '. App not in it, last post unknown.')]); });
-  if (!(d.channels || []).length) ev.push(['Slack', 'No channel found.']);
+  (d.channels || []).forEach(function (x) { ev.push(['Chat', '#' + x.name + (x.archived ? ' archived' : '') + (x.kind === 'design' ? ' (design)' : x.kind === 'old' ? ' (old numbered)' : '') + (x.lastAt ? '. Last real post ' + cxMonth(x.lastAt) + '.' : x.member ? '. No real post found.' : '. App not in it, last post unknown.')]); });
+  if (!(d.channels || []).length) ev.push(['Chat', 'No channel found.']);
   (d.folders || []).forEach(function (f) { ev.push(['Folder', f.name + ': ' + (f.soldCount ? f.soldCount + ' sold documents' + (f.sold && f.sold[0] ? ', newest ' + f.sold[0].label + ' ' + cxMonth(f.sold[0].date) : '') : 'no sold documents') + (f.mediaCount ? ', ' + f.mediaCount + ' photos or recordings' : '') + '.']); });
   if (!(d.folders || []).length) ev.push(['Folder', 'No install folder found.']);
   (d.sales || []).forEach(function (f) { ev.push(['Sales', 'Presale folder ' + f.name + '.']); });
-  (d.ipoint || []).forEach(function (x) { ev.push(['iPoint', x.label + (x.job ? ' : ' + x.job : '') + (x.city ? ', ' + x.city : '') + '.']); });
-  if (!(d.ipoint || []).length) ev.push(['iPoint', 'Not found.']);
+  (d.ipoint || []).forEach(function (x) { ev.push(['Client list', x.label + (x.job ? ' : ' + x.job : '') + (x.city ? ', ' + x.city : '') + '.']); });
+  if (!(d.ipoint || []).length) ev.push(['Client list', 'Not found.']);
   if (d.orderCount) ev.push(['Orders', d.orderCount + ' sales order' + (d.orderCount === 1 ? '' : 's') + (d.lastSale ? ', last sold ' + cxDay(d.lastSale) : '') + (d.orders && d.orders[0] && d.orders[0].name ? ' (newest: ' + d.orders[0].name + ')' : '') + '.']);
-  else if (d.era) ev.push(['Orders', 'None in iPoint; the sold documents are from the ' + d.era + ' years.']);
-  (d.ovrc || []).forEach(function (x) { ev.push(['OvrC', x.label + (x.status ? ', ' + x.status : '') + '.']); });
+  else if (d.era) ev.push(['Orders', 'None on file; the sold documents are from the ' + d.era + ' years.']);
+  (d.ovrc || []).forEach(function (x) { ev.push(['Monitoring', x.label + (x.status ? ', ' + x.status : '') + '.']); });
   (c.need_items || []).forEach(function (n) { if (n.kind !== 'whose') ev.push(['Note', n.text]); });
   return ev;
 }
@@ -11986,7 +12027,7 @@ function cxCard() {
   var choices = (c.detail && c.detail.choices) || [];
   h += '<div class="cx-card"><div class="cx-ttl">' + esc(c.name) + '</div><div class="cx-sub">' + esc(c.place || '') + (c.unsure ? ' · left for later before' : '') + '</div>' +
     (c.sent ? '<div class="cx-sent"><b>' + esc(c.sent.from || '') + '</b> sent you this' + (c.sent.note ? ': "' + esc(c.sent.note) + '"' : '') + '</div>' : '') +
-    '<div class="cx-ask">' + esc(c.ask || 'Still a client?') + '</div>' +
+    '<div class="cx-ask">' + esc(rwSvc(c.ask || 'Still a client?')) + '</div>' +
     cxEvidence(c).map(function (e) { return '<div class="cx-ev"><span>' + esc(e[0]) + '</span><span>' + esc(e[1]) + '</span></div>'; }).join('') + '</div>';
   if (_cx.lastNote) h += '<div class="cx-sub" style="text-align:center;">' + esc(_cx.lastNote) + '</div>';
   if (choices.length) h += '<div class="cx-rev-btns cx-rev-choices">' + choices.map(function (x) { return '<button class="btn-ghost cx-big" onclick="cxCardDo(\'' + k + '\',\'belongs\',\'' + cxJs(x.key) + '\',\'' + cxJs(x.label) + '\')">' + esc(x.label) + '\'s</button>'; }).join('') + '</div>';
@@ -12008,6 +12049,377 @@ async function cxCardDo(key, decision, target, label) {
 }
 
 
+// ── v1.108.0 THE INDEX WORKS LIKE CONVERSATIONS (Andy, Dec 31: "I want to make the index easier", "shouldnt sources be in the index?",
+// "i still think the index should be behind settings"). On a computer, Settings, Company Index swaps the Settings list for the index's
+// own: Clients or Sources on the left, the one you picked on the right. A phone keeps the page it had, with its Sources tab.
+var _ix = { tab: 'clients', sel: '', filter: 'waiting', msg: '', bad: false, last: null, add: false, menu: false, rows: [], total: 0, seq: 0, srcErr: '' };
+function ixOn() { var p = document.getElementById('settab-index'); return !!(p && p.classList.contains('active') && rwDesk()); }
+function ixKey() { return _ix.sel.slice(0, 2) === 'c:' ? _ix.sel.slice(2) : ''; }
+function ixSrcKey() { return _ix.sel.slice(0, 2) === 's:' ? _ix.sel.slice(2) : ''; }
+function ixHead(title, sub, act) {
+  var b = document.getElementById('cx-body'); if (!b) return; var h = document.getElementById('ix-head');
+  if (!h) { h = document.createElement('div'); h.id = 'ix-head'; h.className = 'ix-head'; b.parentNode.insertBefore(h, b); }
+  h.innerHTML = '<span class="ix-h">' + esc(title) + '</span><span class="ix-hs">' + esc(sub || '') + '</span><span class="ix-ha">' + (act || '') + '</span>';
+}
+function ixTop() { var m = document.querySelector('#settings-body .set-main'); if (m) m.scrollTop = 0; }
+// ---- the list on the left
+function ixSide() {
+  var s = document.querySelector('#settings-body .set-side'); if (!s) return; var el = document.getElementById('ix-side');
+  if (!el) { el = document.createElement('div'); el.id = 'ix-side'; s.appendChild(el); }
+  if (el.getAttribute('data-tab') !== _ix.tab) {
+    el.setAttribute('data-tab', _ix.tab); var seg = function (k, t) { return '<button class="seg' + (_ix.tab === k ? ' on' : '') + '" aria-pressed="' + (_ix.tab === k) + '" onclick="ixTab(\'' + k + '\')">' + t + '</button>'; };
+    el.innerHTML = '<div class="lv-title"><button class="ix-back" onclick="ixLeave()">← Settings</button><span class="co-name">Company Index</span><button class="ix-dots" aria-label="More" aria-haspopup="true" onclick="event.stopPropagation();ixMenu()">⋯</button><div class="ix-menu" id="ix-menu" style="display:none;"></div></div>' +
+      '<div class="ix-tools"><div class="seg-group">' + seg('clients', 'Clients') + seg('sources', 'Sources') + '</div>' +
+      (_ix.tab === 'clients' ? '<div class="ix-find"><input class="fld-input" id="ix-q" placeholder="Search everyone..." aria-label="Search everyone" value="' + esc(_cx.q) + '" oninput="ixSearch(this.value)"><select class="fld-input" id="ix-filter" aria-label="Which clients" onchange="ixFilter(this.value)"></select></div>' : '') + '</div>' +
+      '<div class="ix-rows" id="ix-rows"><div class="hh-empty">Loading...</div></div><div class="ix-foot" id="ix-foot"></div>';
+  }
+  ixFoot(); if (_ix.tab === 'sources') ixSrcRows();
+}
+function ixCounts() { return ((_cx.data || {}).counts || {}).state || { in: 0, waiting: 0, review: 0, ignore: 0, removed: 0 }; }
+function ixFoot() {
+  var f = document.getElementById('ix-foot'), j = _cx.data; if (!f || !j) return; var s = ixCounts(), c = j.counts || {}, last = j.done;
+  if (_ix.tab === 'sources') f.innerHTML = '<span>' + (j.running ? 'Scanning now' : last ? 'Last scan <b>' + esc(cxWhen(last.finished_at).replace(/, \d{4}/, '')) + '</b>' : 'Not scanned yet') + '</span>' + (j.running ? '<button class="btn-ghost cx-opt" onclick="ixScan()">See it</button>' : '<button class="btn-ghost cx-opt" onclick="ixScan();cxRun()">' + (last ? 'Scan again' : 'Scan now') + '</button>');
+  else f.innerHTML = '<span><b>' + cxN(s.in) + ' of ' + cxN(s.in + s.waiting) + '</b> current clients are in RestWerks</span>';
+  var sel = document.getElementById('ix-filter'); if (!sel) return;
+  var O = [['waiting', 'Needs you', s.waiting], ['in', 'In RestWerks', s.in], ['later', 'Only if needed', s.review], ['past', 'Past clients', s.ignore], ['all', 'Everyone', c.all || 0]];
+  if (c.sentToMe) O.splice(1, 0, ['sent', 'Sent to you', c.sentToMe]); if (c.needs) O.push(['needs', 'Questions', c.needClients || 0]);
+  if (!O.some(function (o) { return o[0] === _ix.filter; })) _ix.filter = 'waiting';
+  sel.innerHTML = O.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === _ix.filter ? ' selected' : '') + '>' + o[1] + ' ' + cxN(o[2]) + '</option>'; }).join('');
+}
+var _ixT = null;
+function ixSearch(v) { _cx.q = v; clearTimeout(_ixT); _ixT = setTimeout(function () { ixList(); }, 250); }
+function ixFilter(v) { _ix.filter = v; _cx.q = ''; var q = document.getElementById('ix-q'); if (q) q.value = ''; ixList(); var r = document.getElementById('ix-rows'); if (r) r.scrollTop = 0; }
+async function ixList(more) {
+  var el = document.getElementById('ix-rows'); if (!el || _ix.tab !== 'clients') return; var seq = ++_ix.seq, q = _cx.q.trim(), off = more ? _ix.rows.length : 0;
+  try {
+    var r = await rwFetch('/api/library-index/clients?filter=' + encodeURIComponent(q ? 'all' : _ix.filter) + '&q=' + encodeURIComponent(q) + '&limit=300&offset=' + off), j = await r.json();
+    el = document.getElementById('ix-rows'); if (seq !== _ix.seq || !el || _ix.tab !== 'clients') return;
+    if (!r.ok) { el.innerHTML = '<div class="hh-empty">' + esc(j.error || 'Could not load.') + '</div>'; return; }
+    _ix.rows = (off ? _ix.rows : []).concat(j.clients || []); _ix.total = j.total || 0; ixRows();
+  } catch (e) { if (seq === _ix.seq && el) el.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
+}
+function ixRow(c) {
+  var st = { in: 'In RestWerks', waiting: 'Not in yet', removed: 'Removed', review: 'Only if needed', ignore: 'Past client' }[c.state] || CX_STATUS[c.status] || '';
+  return '<div class="conv-card hh-card ix-card' + (ixKey() === c.client_key ? ' sel' : '') + '" data-key="' + esc(c.client_key) + '" onclick="ixPick(\'c:' + cxJs(c.client_key) + '\')"><div class="conv-card-body"><div class="conv-card-top"><div class="conv-name">' + esc(c.name) + '</div></div>' +
+    '<div class="conv-card-bottom"><div class="conv-preview">' + esc(c.place || 'Town not known') + '</div>' + (_cx.q.trim() || _ix.filter === 'all' ? '<span class="ix-st">' + esc(st) + '</span>' : '') + '</div></div></div>';
+}
+function ixRows() {
+  var el = document.getElementById('ix-rows'); if (!el) return; var R = _ix.rows, h = '', y = el.scrollTop;
+  if (!R.length) { var none = _cx.q.trim() ? 'Nobody by that name.' : !(_cx.data && _cx.data.done) ? 'Run a scan from Sources to see your clients.' : _ix.filter === 'waiting' ? 'All caught up. Every current client is in RestWerks.' : 'Nobody here.'; el.innerHTML = '<div class="hh-empty">' + none + '</div>'; return; }
+  if (!_cx.q.trim() && _ix.filter === 'waiting') {
+    var order = (((_cx.data || {}).counts || {}).reasons || []).map(function (x) { return x.label; }), G = {}; R.forEach(function (c) { var k = c.reason || 'Needs a look'; (G[k] = G[k] || []).push(c); if (order.indexOf(k) < 0) order.push(k); });
+    order.forEach(function (k) { if (G[k]) h += '<div class="group-head">' + esc(k) + ' <span class="ix-n">' + G[k].length + '</span>' + (k === 'Ready to load' ? '<button class="btn-ghost ix-all" onclick="ixLoads()">Load them</button>' : '') + '</div>' + G[k].map(ixRow).join(''); });
+  } else h = R.map(ixRow).join('');
+  if (R.length < _ix.total) h += '<div class="ix-more"><button class="btn-ghost cx-opt" onclick="ixList(true)">Show more (' + cxN(_ix.total - R.length) + ' left)</button></div>';
+  el.innerHTML = h; el.scrollTop = y;
+}
+function ixMark() {
+  document.querySelectorAll('#ix-rows .ix-card').forEach(function (e) { var on = (e.getAttribute('data-key') === ixKey() && !!ixKey()) || (!!ixSrcKey() && e.getAttribute('data-src') === ixSrcKey()); e.classList.toggle('sel', on); if (on && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); });
+}
+function ixMenu() {
+  var m = document.getElementById('ix-menu'); if (!m) return; if (m.style.display !== 'none') { m.style.display = 'none'; return; }
+  m.innerHTML = '<button onclick="ixLoads()">Past loads and undo</button><button onclick="ixScan()">Scan details</button>' + (ixCounts().review ? '<button onclick="ixGoThrough()">Go through Only if needed</button>' : ''); m.style.display = '';
+}
+document.addEventListener('click', function () { var m = document.getElementById('ix-menu'); if (m) m.style.display = 'none'; });
+// ---- moving around. A picked row is a step for Back; Clients and Sources are tabs, which are not.
+function ixPick(sel) {
+  if (_ix.sel === sel && _cx.view !== 'scan' && _cx.view !== 'load' && _cx.view !== 'review') return;
+  if (_ix.sel !== sel) mouseStep({ kind: 'list', panel: 'settings', tab: 'index', sel: sel });
+  _ix.last = null; _ix.msg = ''; _ix.add = false; _ixPk = null; _ixCol = null; _ix.sel = sel; ixGo();
+}
+function ixTab(k) { if (_ix.tab === k) return; _ix.tab = k; _ix.last = null; _ix.msg = ''; _ix.add = false; _ixPk = null; _ixCol = null; _ix.sel = k === 'sources' ? 's:microsoft' : ''; _cx.view = 'list'; ixGo(); rwStampTab(); }
+function ixLeave() { _ixPk = null; _ixCol = null; _ix.sel = ''; _ix.tab = 'clients'; _ix.last = null; _cx.q = ''; _cx.view = 'list'; setTab('info'); rwStampTab(); }
+function ixLoads() { _ix.sel = ''; ixMark(); cxLoadOpen(); }
+function ixScan() { _ix.sel = ''; ixMark(); _cx.view = 'scan'; cxRender(); ixTop(); }
+function ixGoThrough() { _ix.sel = ''; ixMark(); cxReview(); }
+// Draws what _ix says: the list, and the picked one beside it.
+function ixGo() {
+  if (!ixOn()) return; if (ixSrcKey()) _ix.tab = 'sources'; else if (ixKey()) _ix.tab = 'clients';
+  ixSide(); ixMark();
+  if (_ix.tab === 'sources') { if (!ixSrcKey()) _ix.sel = 's:microsoft'; _cx.view = 'src'; ixSrcPage(); ixMark(); ixTop(); loadSources(); return; }
+  ixList(); if (ixKey()) { cxOpen(ixKey()); return; }
+  _cx.view = 'list'; _cx.detailKey = null; ixHome(); ixTop();
+}
+function ixHome() {
+  var b = document.getElementById('cx-body'), j = _cx.data; if (!b || !j) return; var s = ixCounts(), act = s.in + s.waiting, pct = act ? Math.round(s.in / act * 100) : 0, c = j.counts || {}, rd = _cxReady(c);
+  ixHead('Company Index', j.done ? '' : 'Not scanned yet');
+  b.innerHTML = '<div class="ix-home">' + (j.running ? '<div id="cx-progress">' + cxProgressHtml(j.running) + '</div>' : '') +
+    (act ? '<div class="cx-headline"><b>' + cxN(s.in) + '</b> of ' + cxN(act) + ' current clients are in RestWerks</div><div class="cx-prog" role="img" aria-label="' + pct + ' percent in RestWerks"><div style="width:' + (s.waiting && pct > 99 ? 99 : pct) + '%;"></div></div>' +
+      '<div class="cx-sub">' + (s.waiting ? cxN(s.waiting) + (s.waiting === 1 ? ' needs' : ' need') + ' you. Pick one from the list.' : 'Everyone is in.') + '</div>' + (rd ? '<div class="cx-btns"><button class="btn-primary" onclick="ixLoads()">Load ' + cxN(rd) + ' ready client' + (rd === 1 ? '' : 's') + '</button></div>' : '')
+      : '<div class="cx-sub">Connect your systems in Sources and run a scan. Your clients show up here.</div><div class="cx-btns"><button class="btn-primary" onclick="ixTab(\'sources\')">Go to Sources</button></div>') + '</div>';
+}
+// ---- the pages the index already had, given this layout
+var _ix0 = { render: cxRender, list: cxList, open: cxOpen, back: cxBack, detail: cxDetail, load: loadClientIndex, done: cxfDone, decide: cxDecide, loads: cxLoadRender, card: cxCard, tab: setTab, src: loadSources, poll: srcStartPoll, msg: srcMsg, extras: viewExtras, restore: restoreExtras, house: renderHouseholdDetail, add: srcAddSite, up: srcUpload, cfolder: srcClientFolderHtml };
+setTab = function (id) {
+  if (id === 'sources' && rwDesk() && document.getElementById('settab-index')) { _ix.tab = 'sources'; _ix.sel = ixSrcKey() ? _ix.sel : 's:microsoft'; _ix0.tab('index'); loadClientIndex(); return; }
+  _ix0.tab(id);
+};
+loadClientIndex = async function () {
+  if (!ixOn() || !rwCan('imports')) return _ix0.load();
+  var b = document.getElementById('cx-body');
+  try {
+    var r = await rwFetch('/api/library-index'), j = await r.json(); if (!ixOn()) return;
+    if (!r.ok) { b.innerHTML = '<div class="hh-empty">' + esc(j.error || 'Could not load the index.') + '</div>'; return; }
+    _cx.data = j; setBadge('clientindex', (j.counts.needs || 0) + (j.counts.sentToMe || 0)); if (j.running) cxStartPoll(); else cxStopPoll();
+    if (_cx.view === 'scan' || _cx.view === 'review') { ixSide(); ixList(); if (_cx.view === 'scan') cxRender(); else cxReviewLoad(); return; }
+    ixGo();
+  } catch (e) { b.innerHTML = '<div class="hh-empty">Connection error.</div>'; }
+};
+// The scan page is the old page without its tiles and table: what the last scan said, the confirm, the progress and the details.
+cxRender = function () {
+  if (!ixOn()) return _ix0.render(); ixSide(); if (_cx.view !== 'scan') { if (_cx.view === 'list') ixHome(); return; }
+  var was = _cx.scanOpen; _cx.scanOpen = true; _ix0.render(); _cx.scanOpen = was; var b = document.getElementById('cx-body');
+  b.querySelectorAll('.cx-glance, .cx-tiles, .cx-search, #cx-list').forEach(function (e) { e.remove(); }); b.querySelectorAll('.cx-sec').forEach(function (e) { if (/Scan details/.test(e.textContent)) e.remove(); });
+  ixHead('Scan', 'What the last one read');
+};
+cxList = function () { return ixOn() ? ixList() : _ix0.list(); };
+cxBack = function () { if (!ixOn()) return _ix0.back(); _ix.sel = ''; _ix.last = null; _cx.view = 'list'; ixGo(); };
+cxOpen = async function (key) {
+  if (!ixOn()) return _ix0.open(key); if (_ix.tab !== 'clients') { _ix.tab = 'clients'; } _ix.sel = 'c:' + key; ixSide(); ixMark();
+  var row = _ix.rows.filter(function (c) { return c.client_key === key; })[0]; ixHead(row ? row.name : '', row ? row.place || '' : ''); return _ix0.open(key);
+};
+cxDetail = function () {
+  _ix0.detail(); if (!ixOn() || !_cx.client) return; var c = _cx.client, b = document.getElementById('cx-body'), card = b.querySelector('.cx-card'), act = '';
+  var x = b.firstElementChild; if (x && x.tagName === 'BUTTON') x.remove(); if (!card) return;
+  var t = card.querySelector('.cx-ttl'); if (t) t.remove(); var s = card.querySelector('.cx-sub'); if (s && s.parentNode === card) { if (c.why) s.textContent = rwSvc(c.why); else s.remove(); }
+  card.querySelectorAll('.cx-btns').forEach(function (g) { var o = g.querySelector('button[onclick^="cxSendOpen"]'); if (o) { act = g.innerHTML; g.remove(); } });
+  if (c.household_id) act = '<button class="btn-ghost cx-opt" onclick="enterHousehold(' + parseInt(c.household_id, 10) + ')">Open household</button>' + act;
+  ixHead(c.name, [c.place, c.household_id ? 'In RestWerks' : c.status === 'load' ? '' : CX_STATUS[c.status]].filter(Boolean).join(' · '), act);
+  if (_ix.last && _ix.last.key !== c.client_key) b.insertAdjacentHTML('afterbegin', ixLastHtml());
+};
+cxLoadRender = function () { _ix0.loads(); if (!ixOn()) return; ixHead('Load clients', ''); ixSide(); ixList(); var x = document.getElementById('cx-body').firstElementChild; if (x && x.tagName === 'BUTTON') x.remove(); };
+cxCard = function () { _ix0.card(); if (ixOn()) { ixHead('Only if needed', 'One at a time'); var x = document.querySelector('#cx-body .cx-rev-top .btn-ghost'); if (x) x.remove(); } };
+// Finish one and the next opens by itself, with a line on top that says what happened and can take it back.
+function ixNext(key, next) {
+  if (next && next.key) return next.key; var W = _ix.rows.filter(function (c) { return c.state === 'waiting' || c.client_key === key; }), i = W.findIndex(function (c) { return c.client_key === key; });
+  W = W.slice(i + 1).concat(W.slice(0, Math.max(i, 0))).filter(function (c) { return c.reason !== 'Ready to load'; }); return W.length ? W[0].client_key : '';
+}
+async function ixRefresh() { try { var r = await rwFetch('/api/library-index'), d = await r.json(); if (r.ok) { _cx.data = d; setBadge('clientindex', (d.counts.needs || 0) + (d.counts.sentToMe || 0)); } } catch (e) {} if (ixOn()) { ixFoot(); ixList(); } }
+cxfDone = async function (j) {
+  if (!j || !ixOn()) return _ix0.done(j); var key = _cxf.key, nx = ixNext(key, j.next);
+  if (!nx) { _ix.last = null; await _ix0.done(j); ixRefresh(); return; }
+  _ix.last = { key: key, name: _cx.client ? _cx.client.name : 'Client', j: j, err: '' }; await cxOpen(nx); ixTop(); ixRefresh();
+};
+cxDecide = async function (key, decision, target) {
+  var mine = ixOn() && _cx.view === 'detail' && decision === 'no' && !(_cx.client && _cx.client.household_id), nx = mine ? ixNext(key) : '', name = _cx.client ? _cx.client.name : '';
+  var ok = await _ix0.decide(key, decision, target); if (!ixOn()) return ok;
+  if (ok && nx) { _ix.last = { key: key, name: name, no: true, err: '' }; await cxOpen(nx); ixTop(); } if (ok) ixRefresh(); return ok;
+};
+function ixLastHtml() {
+  var l = _ix.last, j = l.j || {}, H = j.household ? [{ household_id: j.household.id }] : j.loaded || [];
+  return '<div class="ix-last" role="status"><span><b>' + esc(l.name) + '</b> ' + (l.no ? 'is marked not a client.' : j.household ? 'is tied to ' + esc(j.household.name) + '.' : H.length > 1 ? 'is in, as ' + H.length + ' households.' : 'is in RestWerks.') + (l.err ? ' <span class="cx-bad">' + esc(l.err) + '</span>' : '') + '</span>' +
+    H.slice(0, 4).map(function (x) { return '<button class="btn-ghost cx-opt" onclick="enterHousehold(' + Number(x.household_id) + ')">' + (H.length > 1 ? 'Open ' + esc(x.street || x.name || 'household') : 'Open household') + '</button>'; }).join('') + '<button class="btn-ghost cx-opt" onclick="ixUndo()">Undo</button></div>';
+}
+async function ixUndo() {
+  var l = _ix.last; if (!l || l.busy) return; l.busy = true; var j = l.j || {}, url = l.no ? '/api/library-index/decisions' : j.household ? '/api/library-index/clients/' + encodeURIComponent(l.key) + '/untie' : '/api/library-index/loads/' + Number(j.batch_id) + '/undo';
+  try {
+    var r = await rwFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(l.no ? { client_key: l.key, decision: 'clear', target_key: null } : {}) }), d = await r.json();
+    l.err = !r.ok ? d.error || 'That did not work.' : d.kept ? 'It has been used since, so it was kept.' : '';
+  } catch (e) { l.err = 'Connection error.'; }
+  l.busy = false; if (_ix.last !== l) return; if (l.err) { var e1 = document.querySelector('#cx-body .ix-last'); if (e1) e1.outerHTML = ixLastHtml(); return; }
+  _ix.last = null; await cxOpen(l.key); ixRefresh();
+}
+// ---- Sources: each one is a row, and its page holds only its own controls
+function ixAge(d) { var n = Math.floor((Date.now() - new Date(d).getTime()) / 864e5); return n > 90 ? { t: Math.round(n / 30.4) + ' months old', w: true } : { t: 'Up to date' }; }
+// Every source is named for its job, never for a product (Andy, Dec 31: "all services should be agnostic"). What a shop connected
+// shows as the small print. The keys are the portal's old slot names and never reach the screen.
+var IX_UP = { ipoint: 'Client list', salesorders: 'Sales orders', ovrc: 'Monitoring list' };
+var IX_UPT = { ipoint: 'Everyone your shop works for, exported from the software you keep clients in.', salesorders: 'What you sold and when, exported from the software you quote and sell in.', ovrc: 'The homes you watch remotely, exported from your monitoring software.' };
+function ixSrcRows() {
+  var el = document.getElementById('ix-rows'), d = _src.data; if (!el || _ix.tab !== 'sources') return; if (!d) { el.innerHTML = '<div class="hh-empty">' + esc(_ix.srcErr || 'Loading...') + '</div>'; return; }
+  var row = function (k, n, sub, st, w) { return '<div class="conv-card hh-card ix-card' + (ixSrcKey() === k ? ' sel' : '') + '" data-src="' + k + '" onclick="ixPick(\'s:' + k + '\')"><div class="conv-card-body"><div class="conv-card-top"><div class="conv-name">' + n + '</div></div><div class="conv-card-bottom"><div class="conv-preview">' + esc(sub) + '</div><span class="ix-st ' + (w ? 'w' : 'g') + '">' + esc(st) + '</span></div></div></div>'; };
+  var ms = d.microsoft || {}, sl = d.slack || {}, S = ms.sites || [], wait = S.some(function (s) { return !s.granted; }), off = (d.docs || {}).official || [], onDocs = S.some(function (s) { return s.docs; });
+  el.innerHTML = '<div class="group-head">Connections</div>' + row('microsoft', 'Company files', ms.connected ? 'Microsoft 365, ' + S.length + ' site' + (S.length === 1 ? '' : 's') : 'Where your shop keeps files', ms.connected ? (wait ? 'Waiting on access' : 'Connected') : 'Not connected', !ms.connected || wait) + row('slack', 'Team chat', sl.connected ? 'Slack' : 'Where your team talks jobs', sl.connected ? 'Connected' : 'Not connected', !sl.connected) +
+    '<div class="group-head">Files you upload</div>' + Object.keys(IX_UP).map(function (k) { var b = (d.uploads || {})[k], a = b ? ixAge(b.created_at) : null; return row(k, IX_UP[k], b ? 'Uploaded ' + srcFmtDate(b.created_at).replace(/, \d{4}/, '') : 'No file yet', a ? a.t : 'Needs a file', a ? a.w : true); }).join('') +
+    '<div class="group-head">For your team</div>' + row('docs', 'Company documents', off.length ? (off.length === 1 ? off[0].name : off.length + ' documents') : 'Handbook and policies', off.length ? 'On' : onDocs ? 'None found' : 'Off', !off.length);
+}
+function ixSrcPage() {
+  var b = document.getElementById('cx-body'), d = _src.data, k = ixSrcKey(); if (!b || !k) return; if (!d) { ixHead('Sources', ''); b.innerHTML = '<div class="hh-empty">' + esc(_ix.srcErr || 'Loading...') + '</div>'; return; }
+  var ms = d.microsoft || {}, sl = d.slack || {}, h = '<div id="src-msg" class="ix-msg' + (_ix.bad ? ' bad' : '') + '" role="status">' + esc(_ix.msg) + '</div>', line = function (a, s, x) { return '<div class="ix-line"><span><b>' + a + '</b>' + (s ? '<span class="cx-sub">' + s + '</span>' : '') + '</span>' + (x || '') + '</div>'; }, x = d.docs || {};
+  if (k === 'microsoft') {
+    ixHead('Company files', ms.connected ? 'Microsoft 365, connected' + (ms.connected_by ? ' by ' + ms.connected_by : '') + (ms.connected_at ? ', ' + srcFmtDate(ms.connected_at) : '') : 'Not connected', ms.connected && ms.app_ready ? '<button class="btn-ghost cx-opt" onclick="srcDisconnect(\'microsoft\')">Disconnect</button>' : '');
+    if (!ms.app_ready) h += '<div class="set-readonly">This connection is not set up on the server yet.</div>';
+    else if (!ms.connected) h += '<div class="ix-p">Andi reads your client folders and company documents from here. An admin of your Microsoft 365 approves the RestWerks app. It can read only the sites you add next.</div><button class="btn-primary" onclick="srcConnect(\'microsoft\')">Connect Microsoft 365</button>';
+    else {
+      h += '<div class="ix-p">Andi only reads these sites. Nothing in them is ever changed.</div><div class="ix-l">Sites</div>' + (ms.sites || []).map(function (s) {
+        var u = esc(s.url); return line(esc(s.label), u.replace(/^https?:\/\//, ''), (s.granted ? '<label class="ix-sw"><span>My Andi answers from it</span><input type="checkbox" role="switch" data-url="' + u + '"' + (s.docs ? ' checked' : '') + ' onchange="srcDocs(this)"></label>' : '<span class="ix-st w">Waiting on your admin</span>') + '<button class="btn-ghost cx-opt" data-url="' + u + '" onclick="if(confirm(\'Remove this site? Andi stops reading it.\'))srcSite({remove:this.getAttribute(\'data-url\')})">Remove</button>') +
+          (!s.granted && s.grant_command ? '<div class="ix-p">Your admin runs this once to give access:</div><div class="src-cmd"><code>' + esc(s.grant_command) + '</code></div>' : '') + (s.granted && s.docs && !x.folders ? srcClientFolderHtml(s, d) : ''); }).join('');
+      h += '<div class="cx-btns">' + (_ix.add ? '<input class="fld-input" id="src-site-label" placeholder="Name, like Install" aria-label="Name" style="flex:0 1 10rem;"><input class="fld-input" id="src-site-url" placeholder="https://yourcompany.sharepoint.com/sites/Install" aria-label="Site address" style="flex:1 1 16rem;"><button class="btn-primary" onclick="srcAddSite()">Add site</button><button class="btn-ghost" onclick="_ix.add=false;ixSrcPage()">Cancel</button>' : '<button class="btn-ghost cx-opt" onclick="_ix.add=true;ixSrcPage();document.getElementById(\'src-site-label\').focus()">Add a site</button>') +
+        ((ms.sites || []).some(function (s) { return !s.granted; }) ? '<button class="btn-ghost cx-opt" onclick="srcSite({check:true})">Check access again</button>' : '') + '</div>';
+      if (x.folders && (ms.sites || []).some(function (s) { return s.docs; })) h += ixFolders('client', 'Client folders', 'The folders that hold your clients\' files. My Andi knows those files by name only and never opens them to answer your team.', x.folders.client || []) + srcNoneHtml(d);
+      if ((ms.sites || []).some(function (s) { return s.docs; })) {
+        var st = x.sites || [], listed = st.length && st.every(function (s) { return s.listed; }), lc = st.map(function (s) { return s.synced_at; }).filter(Boolean).sort().pop(), er = st.filter(function (s) { return s.error; })[0], no = st.filter(function (s) { return s.notice; })[0];
+        h += '<div class="ix-l">What My Andi can read</div>' + (er ? '<div class="set-readonly">Microsoft did not answer the last check: ' + esc(er.error) + '</div>' : '') + (no ? '<div class="set-readonly">' + esc(no.notice) + '</div>' : '') +
+          (listed ? line(cxN(x.read) + ' files read', (x.waiting ? cxN(x.waiting) + ' waiting. ' : '') + 'Out of ' + cxN(x.files) + ' it knows about.' + (lc ? ' Checked ' + esc(new Date(lc).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '.' : '')) : line('Still listing your files', cxN(x.files) + ' so far')) +
+          (x.client ? line(cxN(x.client) + ' files in client folders', 'My Andi knows these by name only') : '') + line('Codes and passwords', 'Always left out');
+      }
+    }
+  } else if (k === 'slack') {
+    var on = sl.connected && sl.by_install; ixHead('Team chat', sl.connected ? 'Slack, connected' + (sl.team ? ' to ' + sl.team : '') + (sl.connected_by ? ' by ' + sl.connected_by : '') : 'Not connected', on ? '<button class="btn-ghost cx-opt" onclick="srcDisconnect(\'slack\')">Disconnect</button>' : '');
+    if (!sl.app_ready) h += '<div class="set-readonly">This connection is not set up on the server yet.</div>';
+    else h += (sl.warnings || []).map(function (w) { return '<div class="set-readonly">' + esc(w) + '</div>'; }).join('') + (on ? '' : '<div class="ix-p">This puts the RestWerks app in your Slack.' + (sl.connected ? ' Your on call connection moves to it. Invite the app to your on call channels after.' : '') + '</div><button class="btn-primary" onclick="srcConnect(\'slack\')">Connect Slack</button><div style="height:1rem;"></div>') +
+      line('Client job channels', 'It reads them and their canvases. It joins a public channel to read it, and the channel shows that it joined.') + line('Private channels', 'Only where someone invites it') + line('Direct messages', 'Never read') + line('On call', 'Pages are posted here');
+  } else if (IX_UP[k]) {
+    var f = (d.uploads || {})[k], a = f ? ixAge(f.created_at) : null; ixHead(IX_UP[k], f ? a.t : 'No file yet');
+    h += '<div class="ix-p">' + IX_UPT[k] + ' The newest file is the one Andi reads.</div>' + (f ? line(esc(f.filename), 'Uploaded ' + esc(srcFmtDate(f.created_at)) + (f.created_by ? ' by ' + esc(f.created_by) : '')) : '') + (_ixCol && _ixCol.source === k ? '<div id="ix-col" style="margin-top:1.1rem;">' + ixColHtml() + '</div>' : '<div class="cx-sub" style="margin-top:0.8rem;">An export from any program works, as .xlsx or .csv. You check the columns before it is used.</div>' +
+      '<div class="cx-btns"><input type="file" id="src-up-' + k + '" accept=".csv,.xlsx" style="display:none;" onchange="srcUpload(\'' + k + '\', this)"><button class="' + (f && !a.w ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="document.getElementById(\'src-up-' + k + '\').click()">' + (f ? 'Upload a newer file' : 'Upload a file') + '</button></div><div class="cx-sub">After a new file, press Scan again at the bottom of the list so new clients show up.</div>');
+  } else {
+    var O = x.official || [], any = (ms.sites || []).some(function (s) { return s.docs; }); ixHead('Company documents', 'What My Andi answers your team from first');
+    if (!x.folders) h += '<div class="ix-p">Your handbook and policies. My Andi checks these first, and when files disagree, these win.</div>';
+    else if (any) h += ixFolders('official', 'Folders', 'Pick the folders that hold your handbook and policies. My Andi checks these first, and when files disagree, these win.', x.folders.official || []);
+    if (!any) h += '<div class="set-readonly">Turn on My Andi answers from it for a site in Company files first.</div>'; else if (!O.length) h += x.folders && !(x.folders.official || []).length ? '' : '<div class="set-readonly">No files there yet.</div>'; else h += '<div class="ix-l">Documents</div>';
+    h += O.map(function (o) { var ok = o.status === 'read'; return line(esc(o.name), o.date ? esc(srcFmtDay(o.date)) : '', '<span class="ix-st ' + (ok ? 'g' : 'w') + '">' + (ok ? 'Read ' + esc(srcFmtDate(o.read_at)) : o.status === 'new' ? 'Reading soon' : 'Could not read' + (o.note ? ': ' + esc(o.note) : '')) + '</span>'); }).join('');
+  }
+  b.innerHTML = '<div class="ix-src">' + h + '</div>';
+}
+srcAddSite = async function () { await _ix0.add(); if (rwDesk() && !_ix.bad) { _ix.add = false; if (ixOn()) ixSrcPage(); } };
+// A site nobody picked a client folder on: until someone says it has none, only the company documents are read.
+function srcNoneHtml(d) {
+  var F = ((d.docs || {}).folders || {}).client || [];
+  return ((d.microsoft || {}).sites || []).filter(function (s) { return s.granted && s.docs && !F.some(function (f) { return f.site === s.label; }); }).map(function (s) {
+    return '<div class="ix-line"><span><b>' + esc(s.label || s.url) + '</b><span class="cx-sub">' + (s.no_clients ? 'You said this site has no client files, so every file on it can be read' : 'No client folder picked, so only your company documents are read') + '</span></span>' +
+      (s.no_clients ? '' : '<button class="btn-ghost cx-opt" data-url="' + esc(s.url) + '" onclick="srcNoClients(this)">It has no client files</button>') + '</div>'; }).join('');
+}
+srcClientFolderHtml = function (s, d) {
+  var F = (d.docs || {}).folders; if (!F) return _ix0.cfolder(s, d); var L = (F.client || []).filter(function (f) { return f.site === s.label; });
+  return '<div class="src-note">' + (L.length ? 'Client folders: ' + esc(L.map(function (f) { return f.name; }).join(', ')) + '. My Andi knows those files by name only.' : s.no_clients ? 'You said this site has no client files.' : 'No client folder is picked, so only your company documents are read.') + ' Folders are picked on a computer.</div>';
+};
+// ---- which column is which (Andy, Dec 31: "all services should be agnostic"). Andi guesses, a person checks it, then the file is used.
+var _ixCol = null;
+async function ixColAsk(c, map) {
+  var n = c.seq = (c.seq || 0) + 1, fd = new FormData(); fd.append('source', c.source); if (map) fd.append('map', JSON.stringify(map)); fd.append('file', c.file);
+  try { var r = await rwFetch('/api/imports/columns', { method: 'POST', body: fd }), d = await r.json().catch(function () { return {}; }); return c.seq !== n ? null : r.ok ? d : { error: d.error || 'Andi could not read this file.', off: r.status === 404 }; }
+  catch (e) { return c.seq !== n ? null : { error: 'Connection error.' }; }
+}
+function ixColHtml() {
+  var c = _ixCol, d = c.d, N = c.source === 'salesorders' ? ['order', 'orders'] : ['client', 'clients'], bad = c.err || d.problem;
+  var need = c.source === 'salesorders' ? ['client', 'number'] : ['name'], less = d.fields.filter(function (f) { if (c.map[f[0]] !== undefined || need.indexOf(f[0]) >= 0) c.show[f[0]] = 1; return !c.show[f[0]]; }).length; // what matched, and the rest behind one button
+  var pick = d.fields.filter(function (f) { return c.all || c.show[f[0]]; }).map(function (f) {
+    var v = c.map[f[0]], on = v !== undefined && v !== null;
+    return '<label class="ix-cf' + (on ? '' : ' no') + '"><span>' + esc(f[1]) + '</span><select class="fld-input" data-f="' + f[0] + '" onchange="ixColSet(this.getAttribute(\'data-f\'),this.value)"><option value="">Not in this file</option>' +
+      d.columns.map(function (k) { return '<option value="' + k.i + '"' + (on && Number(v) === k.i ? ' selected' : '') + '>' + esc(k.name + (k.ex.length ? '  (' + k.ex[0] + ')' : '')) + '</option>'; }).join('') + '</select></label>'; }).join('');
+  return '<div class="ix-pk"><div class="ix-ct">Check the columns</div><div class="ix-p">' + (d.same ? 'This file has the same columns as your last one, so your answers were used.' : 'Andi matched the columns in ' + esc(c.file.name) + '. Change any that are wrong.') + '</div>' + (d.demo ? '<div class="ix-p">' + esc(d.demo) + '</div>' : '') +
+    '<div class="ix-cg">' + pick + '</div>' + (less && !c.all ? '<button class="ix-crumb" style="margin-top:0.7rem;" onclick="_ixCol.all=true;ixColDraw()">Add one Andi missed</button>' : '') + '<div class="ix-l">How it reads</div>' + (bad ? '<div class="ix-msg bad" role="alert">' + esc(bad) + '</div>' : d.sample.map(function (r) { return '<div class="ix-line"><span><b>' + esc(r.a) + '</b><span class="cx-sub">' + r.b.map(esc).join(' · ') + '</span></span></div>'; }).join('') +
+      (d.note ? '<div class="ix-msg bad" style="margin-top:0.6rem;">' + esc(d.note) + '</div>' : '') + '<div class="cx-sub" style="margin-top:0.6rem;">' + cxN(d.read) + ' ' + N[d.read === 1 ? 0 : 1] + (d.left ? '. ' + cxN(d.left) + (c.source === 'salesorders' ? ' not sold, left out' : ' with no name, left out') : '') + (d.cut ? '. The file is longer than Andi reads, so the end is left out' : '') + '.</div>') +
+    '<div class="cx-btns"><button class="btn-primary" id="ix-col-go" onclick="ixColSave()"' + (bad || c.busy || c.wait ? ' disabled' : '') + '>' + (c.busy ? 'Saving...' : 'Use this file') + '</button><button class="btn-ghost" onclick="ixColShut()">Cancel</button></div></div>';
+}
+function ixColDraw() {
+  if (!_ixCol) return; var e = document.getElementById('ix-col'), a = document.activeElement, f = a && e && e.contains(a) ? a.getAttribute('data-f') : null;
+  if (!e && !rwDesk()) { var b = document.getElementById('sources-body'); if (b) { b.innerHTML = '<div class="set-section"><div id="src-msg"></div><div id="ix-col"></div></div>'; e = document.getElementById('ix-col'); window.scrollTo(0, 0); } }
+  if (e) { e.innerHTML = ixColHtml(); if (f) { var s = e.querySelector('[data-f="' + f + '"]'); if (s) s.focus(); } }
+}
+function ixColShut() { _ixCol = null; srcMsg(''); if (rwDesk()) { if (ixOn() && _cx.view === 'src') ixSrcPage(); } else loadSources(); }
+async function ixColSet(f, v) {
+  var c = _ixCol; if (!c || c.busy) return; if (v === '') delete c.map[f]; else { Object.keys(c.map).forEach(function (k) { if (k !== f && String(c.map[k]) === String(v)) delete c.map[k]; }); c.map[f] = Number(v); } // a column is one thing
+  c.wait = true; ixColDraw(); var d = await ixColAsk(c, c.map); if (_ixCol !== c || !d) return; c.wait = false; c.err = d.error || ''; if (!d.error) { c.d.sample = d.sample; c.d.read = d.read; c.d.left = d.left; c.d.cut = d.cut; c.d.note = d.note; c.d.problem = d.problem; } ixColDraw();
+}
+async function ixColSave() {
+  var c = _ixCol; if (!c || c.busy || c.wait) return; c.busy = true; ixColDraw(); var fd = new FormData(); fd.append('source', c.source); fd.append('kind', 'customers'); fd.append('map', JSON.stringify(c.map)); fd.append('file', c.file);
+  try { var r = await rwFetch('/api/imports/upload', { method: 'POST', body: fd }), d = await r.json().catch(function () { return {}; }); if (_ixCol !== c) return; if (!r.ok) { c.busy = false; c.err = d.error || 'That did not save.'; ixColDraw(); return; } _ixCol = null; srcMsg('Uploaded ' + c.file.name + '.'); loadSources(); }
+  catch (e) { if (_ixCol === c) { c.busy = false; c.err = 'Connection error. Try again.'; ixColDraw(); } }
+}
+srcUpload = async function (source, input) {
+  var f = input.files && input.files[0]; if (!f) return; var c = { source: source, file: f }; _ixCol = null; srcMsg('Reading ' + f.name + '...'); var d = await ixColAsk(c); if (!d) return;
+  if (d.known || d.off) return _ix0.up(source, { files: [f], value: '' }); // a shape Andi already knows, or a server from before this
+  input.value = ''; if (d.error) return srcMsg(d.error, true); if (rwDesk() && !(ixOn() && _ix.sel === 's:' + source)) return srcMsg('');
+  c.d = d; c.map = d.map; c.show = {}; _ixCol = c; srcMsg(''); if (rwDesk()) ixSrcPage(); else ixColDraw();
+};
+// ---- picking folders (Andy, Dec 31: "I dont want to make them name a folder specifically. Can we have them select a folder or folders?")
+var _ixPk = null;
+function ixFolders(kind, title, about, L) {
+  var h = '<div class="ix-l">' + title + '</div><div class="ix-p">' + about + '</div>';
+  if (_ixPk && _ixPk.kind === kind) return h + '<div id="ix-pk">' + ixPkHtml() + '</div>';
+  return h + L.map(function (f) { return '<div class="ix-line"><span><b>' + esc(f.name) + '</b><span class="cx-sub">' + esc([f.site].concat(String(f.path || '').split('/').slice(0, -1)).filter(Boolean).join(' › ')) + '</span></span></div>'; }).join('') +
+    '<div class="cx-btns"><button class="' + (L.length ? 'btn-ghost cx-opt' : 'btn-primary') + '" onclick="ixPkOpen(\'' + kind + '\')">' + (L.length ? 'Change folders' : 'Pick folders') + '</button></div>';
+}
+function ixPkSites() { return ((_src.data.microsoft || {}).sites || []).filter(function (s) { return s.granted && s.docs; }); }
+function ixPkOpen(kind) {
+  var S = ixPkSites(), sel = {}; (((_src.data.docs || {}).folders || {})[kind] || []).forEach(function (f) { sel[f.id] = f; });
+  _ixPk = { kind: kind, sel: sel, site: S.length === 1 ? S[0] : null, trail: [], list: null, err: '', seq: 0 }; ixSrcPage(); if (_ixPk.site) ixPkLoad();
+}
+async function ixPkLoad() {
+  var k = _ixPk, n = ++k.seq, at = k.trail[k.trail.length - 1]; k.list = null; k.err = ''; ixPkDraw();
+  try { var r = await rwFetch('/api/sources/folders?site=' + encodeURIComponent(k.site.url) + (at ? '&parent=' + encodeURIComponent(at.id) : '')), j = await r.json(); if (_ixPk !== k || k.seq !== n) return; if (r.ok) k.list = j.folders || []; else k.err = j.error || 'Could not load.'; }
+  catch (e) { if (_ixPk !== k || k.seq !== n) return; k.err = 'Connection error.'; }
+  ixPkDraw();
+}
+function ixPkHtml() {
+  var k = _ixPk, N = Object.keys(k.sel), S = ixPkSites(), crumb = function (t, i, last) { return last ? '<b>' + esc(t) + '</b>' : '<button class="ix-crumb" onclick="ixPkTo(' + i + ')">' + esc(t) + '</button>'; };
+  var C = [S.length > 1 ? crumb('Sites', -2, !k.site) : ''].concat(k.site ? [crumb(k.site.label, -1, !k.trail.length)] : [], k.trail.map(function (f, i) { return crumb(f.name, i, i === k.trail.length - 1); })).filter(Boolean);
+  var up = k.trail.filter(function (f) { return k.sel[f.id]; })[0];
+  var rows = !k.site ? S.map(function (s, i) { return '<div class="ix-pr"><button class="ix-po" onclick="ixPkSite(' + i + ')"><span>' + esc(s.label) + '</span><span aria-hidden="true">›</span></button></div>'; }).join('')
+    : k.err ? '<div class="hh-empty">' + esc(k.err) + '</div>' : !k.list ? '<div class="hh-empty">Loading...</div>' : !k.list.length ? '<div class="hh-empty">No folders in here.</div>'
+    : k.list.map(function (f, i) { var on = !!k.sel[f.id]; return '<div class="ix-pr"><input type="checkbox" aria-label="Use ' + esc(f.name) + '"' + (on || up ? ' checked' : '') + (up ? ' disabled' : '') + ' onchange="ixPkTick(' + i + ',this.checked)">' + (f.sub ? '<button class="ix-po" onclick="ixPkIn(' + i + ')"><span>' + esc(f.name) + '</span><span aria-hidden="true">›</span></button>' : '<button class="ix-po" onclick="ixPkTick(' + i + ',' + !on + ')"' + (up ? ' disabled' : '') + '><span>' + esc(f.name) + '</span></button>') + '</div>'; }).join('');
+  return '<div class="ix-pk"><div class="ix-pc">' + C.join('<span>›</span>') + '</div><div class="ix-pl">' + rows + '</div>' + (up ? '<div class="ix-pn">Everything inside ' + esc(up.name) + ' is included.</div>' : '') +
+    (N.length ? '<div class="ix-pn">Picked: ' + N.map(function (id) { return '<span class="ix-tag">' + esc(k.sel[id].name) + '<button aria-label="Take off ' + esc(k.sel[id].name) + '" data-id="' + esc(id) + '" onclick="ixPkOff(this.getAttribute(\'data-id\'))">×</button></span>'; }).join('') + '</div>' : '') +
+    '<div class="cx-btns"><button class="btn-primary" id="ix-pk-go" onclick="ixPkSave()"' + (k.busy ? ' disabled' : '') + '>' + (k.busy ? 'Saving...' : N.length ? 'Use ' + (N.length === 1 ? 'this folder' : 'these ' + N.length + ' folders') : 'Use no folders') + '</button><button class="btn-ghost" onclick="_ixPk=null;ixSrcPage()">Cancel</button></div></div>';
+}
+function ixPkDraw() { var e = document.getElementById('ix-pk'); if (e && _ixPk) e.innerHTML = ixPkHtml(); }
+function ixPkSite(i) { _ixPk.site = ixPkSites()[i]; _ixPk.trail = []; ixPkLoad(); }
+function ixPkIn(i) { var f = _ixPk.list[i]; _ixPk.trail.push(f); ixPkLoad(); }
+function ixPkTo(i) { if (i === -2) { _ixPk.site = null; _ixPk.trail = []; _ixPk.seq++; ixPkDraw(); return; } _ixPk.trail = _ixPk.trail.slice(0, i + 1); ixPkLoad(); }
+function ixPkOff(id) { delete _ixPk.sel[id]; ixPkDraw(); }
+function ixPkTick(i, on) {
+  var k = _ixPk, f = k.list[i], path = k.trail.map(function (t) { return t.name; }).concat(f.name).join('/'); if (!on) delete k.sel[f.id];
+  else { Object.keys(k.sel).forEach(function (id) { var s = k.sel[id]; if (s.site === k.site.label && String(s.path || '').indexOf(path + '/') === 0) delete k.sel[id]; }); k.sel[f.id] = { id: f.id, name: f.name, path: path, site: k.site.label }; } // a folder covers the ones inside it
+  ixPkDraw();
+}
+async function ixPkSave() {
+  var k = _ixPk; if (!k || k.busy) return; k.busy = true; ixPkDraw();
+  try {
+    var r = await rwFetch('/api/sources/folders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: k.kind, folders: Object.keys(k.sel) }) }), j = await r.json().catch(function () { return {}; }); if (_ixPk !== k) return;
+    if (!r.ok) { k.busy = false; srcMsg(j.error || 'That did not work.', true); ixPkDraw(); return; }
+    _ixPk = null; srcMsg('Saved. My Andi reads them over the next few minutes.'); loadSources();
+  } catch (e) { if (_ixPk === k) { k.busy = false; srcMsg('Connection error.', true); ixPkDraw(); } }
+}
+// One loader for both places that use it: the Sources tab here, and the dry run on a household.
+loadSources = async function () {
+  if (!rwDesk()) return _ixCol ? ixColDraw() : _ix0.src(); var ix = ixOn() && _ix.tab === 'sources', hd = document.getElementById('hd-dry'), get = async function (u) { var r = await rwFetch(u); return { ok: r.ok, d: await r.json() }; };
+  try {
+    if (ix) { var s = await get('/api/sources'); if (s.ok) { _src.data = s.d; _ix.srcErr = ''; } else _ix.srcErr = s.d.error || 'Could not load.'; var t = document.activeElement; if (ixOn() && _ix.tab === 'sources') { ixSrcRows(); if (ixSrcKey() && _cx.view === 'src' && !(t && /^src-site-/.test(t.id) && t.value)) ixSrcPage(); } }
+    if (hd) { var r = await get('/api/imports/client-data/runs'), b = await get('/api/imports/client-data/batches'); if (r.ok) _src.runs = r.d; if (b.ok) _src.batches = b.d; hdDryDraw(); if ((_src.runs || []).some(function (q) { return q.status === 'running'; })) srcStartPoll(); }
+  } catch (e) { _ix.srcErr = 'Connection error.'; if (ix) { ixSrcRows(); if (!_src.data) ixSrcPage(); } }
+};
+srcMsg = function (text, bad) {
+  if (!rwDesk()) return _ix0.msg(text, bad); _ix.msg = text || ''; _ix.bad = !!bad;
+  document.querySelectorAll('[id="src-msg"]').forEach(function (e) { e.textContent = _ix.msg; e.classList.toggle('bad', !!bad); });
+};
+srcStartPoll = function () {
+  if (!rwDesk()) return _ix0.poll(); if (_src.poll) return;
+  _src.poll = setInterval(async function () {
+    var stop = function () { clearInterval(_src.poll); _src.poll = null; }; if (!document.getElementById('hd-dry')) return stop();
+    try { var r = await rwFetch('/api/imports/client-data/runs'); if (!r.ok) return; _src.runs = await r.json(); if (!_src.runs.some(function (q) { return q.status === 'running'; })) stop(); hdDryDraw(); } catch (e) {}
+  }, 4000);
+};
+// ---- the dry run, on the house it is about (Files)
+function hdDryHtml() { return rwCan('imports') && rwDesk() ? '<div class="hd-block-title" style="margin-top:1.4rem;">Dry run</div><div class="cx-sub" style="margin-bottom:0.6rem;">Reads every source about this house and shows what it would add. Nothing is added until you tick it, and you can undo it after.</div><div id="hd-dry"></div>' : ''; }
+function hdDryDraw() {
+  var el = document.getElementById('hd-dry'); if (!el || !_hd) return; var R = (_src.runs || []).filter(function (r) { return r.household_id === _hd.id; }), run = R.some(function (r) { return r.status === 'running'; }), B = _src.batches || [];
+  var keep = document.getElementById('src-preview'), open = R.some(function (r) { return r.id === _src.open; });
+  var h = '<div class="cx-btns" style="margin:0 0 0.4rem;"><button class="btn-ghost cx-opt" onclick="hdDryRun()"' + (run ? ' disabled' : '') + '>' + (run ? 'Reading...' : R.length ? 'Run it again' : 'Run a dry run') + '</button></div><div id="src-msg" class="ix-msg' + (_ix.bad ? ' bad' : '') + '" role="status">' + esc(_ix.msg) + '</div><div class="src-runs">' + R.map(function (r) {
+    var b = r.applied_batch_id ? B.filter(function (q) { return q.id === r.applied_batch_id; })[0] : null, st = r.status === 'running' ? 'Running' + (r.progress_note ? ': ' + r.progress_note : '') : r.status === 'failed' ? 'Failed' + (r.error ? ': ' + r.error : '') : b ? ({ applied: 'Added to the house, can be undone', kept: 'Added to the house', undone: 'Added, then undone' }[b.status] || b.status) : 'Done, nothing added yet';
+    return '<div class="src-run' + (_src.open === r.id ? ' sel' : '') + '" onclick="_src.open===' + r.id + '?hdDryShut():hdDryOpen(' + r.id + ')"><b>' + esc(srcFmtDate(r.created_at)) + '</b> <span class="src-sub">by ' + esc(r.started_by || '') + ' · ' + esc(st) + '</span></div>'; }).join('') + '</div><div id="src-preview"></div>';
+  el.innerHTML = h; if (!open) return; if (keep && keep.innerHTML) { var n = document.getElementById('src-preview'); n.replaceWith(keep); } srcOpenRun(_src.open, true);
+}
+function hdDryOpen(id) { if (_src.open !== id) { _srcPick = {}; _srcAud = {}; } _src.open = id; var k = document.getElementById('src-preview'); if (k) k.innerHTML = ''; hdDryDraw(); }
+function hdDryShut() { _src.open = null; hdDryDraw(); }
+async function hdDryRun() {
+  var id = _hd && _hd.id; if (!id) return; srcMsg('Starting...');
+  try {
+    var r = await rwFetch('/api/imports/client-data/dry-run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ household_id: id }) }), d = await r.json().catch(function () { return {}; });
+    if (!_hd || _hd.id !== id) return; if (d.run_id) { _src.open = d.run_id; _srcPick = {}; _srcAud = {}; } srcMsg(r.ok ? 'Started. It reads every source, so it can take a while. This updates on its own.' : d.error || 'Could not start.', !r.ok); loadSources();
+  } catch (e) { srcMsg('Connection error.', true); }
+}
+renderHouseholdDetail = function () { _ix0.house(); if (_ix.hd !== (_hd && _hd.id)) { _ix.hd = _hd && _hd.id; _ix.msg = ''; _ix.bad = false; _src.open = null; } if (document.getElementById('hd-dry')) { hdDryDraw(); loadSources(); } };
+// What was added or taken back shows on the house right away.
+['srcApply', 'srcUndo'].forEach(function (n) { var f = window[n]; window[n] = async function (id) { var hid = _hd && _hd.id, was = _ix.msg; await f(id); if (rwDesk() && hid && _hd && _hd.id === hid && document.getElementById('hd-dry') && _ix.msg !== was && !_ix.bad && /^(Added|Import undone)/.test(_ix.msg)) openHouseholdDetail(hid); }; });
+// ---- Back
+viewExtras = function (base) { var x = _ix0.extras(base); if (base && base.kind === 'list' && base.panel === 'settings' && ixOn()) x.sel = _ix.sel || (_ix.tab === 'sources' ? 's:microsoft' : ''); return x; };
+restoreExtras = function (d, seq) {
+  var ix = d && d.kind === 'list' && d.panel === 'settings' && d.tab === 'index' && rwDesk(), was = ix && ixOn();
+  if (ix) { _ix.sel = d.sel || ''; _ix.tab = ixSrcKey() ? 'sources' : 'clients'; _ix.last = null; _ixPk = null; _ixCol = null; _cx.view = 'list'; } _ix0.restore(d, seq); if (was) ixGo();
+};
+window.matchMedia('(min-width: 769px)').addEventListener('change', function () { var p = document.getElementById('settab-index'); if (!p || !p.classList.contains('active')) return; var h = document.getElementById('ix-head'); if (h) h.remove(); _cx.view = 'list'; loadClientIndex(); });
 // If the page opened straight onto the Client Index before this code had run, load it now.
 function cxIfOpen() { try { var p = document.getElementById('settab-index'); if (p && p.classList.contains('active') && window._rwUser) loadClientIndex(); } catch (e) {} }
 cxIfOpen();
